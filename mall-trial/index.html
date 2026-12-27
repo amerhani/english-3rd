@@ -73,7 +73,7 @@ h1{font-size:clamp(32px,10vw,46px);line-height:1.1;font-weight:700}.sub{color:va
 @media(max-height:660px){.g9 i{width:min(100%,12dvh)}.g9 button{font-size:13px;line-height:1.15}.g9{gap:4px}[data-v=pair] .en{font-size:15px}[data-v=pair] .mean{font-size:15px}[data-v=quiz] #stage{height:23dvh}}
 @media(orientation:landscape) and (max-height:480px){.row span{display:none}#au button{gap:6px}[data-v=pair]#app{grid-template:"t" auto "b" minmax(0,1fr) "f" auto/minmax(0,1fr)}[data-v=pair] #stage{display:none}.g9{grid-template-columns:repeat(9,1fr)}.g9 i{width:min(100%,24dvh)}.g9 button{font-size:13px}[data-v=pair] #foot{grid-template-columns:1fr}}
 
-#stage:before{content:"يحمّل المقطع…";position:absolute;z-index:2;inset-inline-start:12px;bottom:12px;background:#0c1530cc;border-radius:12px;padding:6px 14px;font-size:15px;opacity:0;pointer-events:none}[data-v=listen] #stage.load:before{opacity:1;transition:opacity .2s .7s}
+[data-v=listen] #stage[data-load]:not([data-load=""]):before{content:attr(data-load);position:absolute;z-index:2;inset-inline-start:12px;bottom:12px;background:#0c1530cc;border-radius:12px;padding:6px 14px;font-size:15px}
 </style></head><body>
 <div id="app" data-v="home">
  <header id="top"><button id="bX" class="ib" aria-label="رجوع للرئيسية"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><ol id="steps"></ol><b id="cnt" dir="ltr"></b></header>
@@ -99,10 +99,18 @@ if(!(P.s>=0&&P.s<4&&P.p>=0&&P.p<N[P.s]))P.s=P.p=0;
 
 /* ---------- files: inside this page, or beside it on the web (then fetched ahead in the background, in lesson order) ---------- */
 const WEB=!$('#clip-s1'),got={},src=u=>got[u]||u;
-let busy=null;   /* the file on its way; the film the student opens is left to the player */
-async function warm(list){for(const u of list)if(!got[u]&&u!==film.dataset.u){const c=new AbortController();if(u.startsWith('film'))busy={u,c};try{const q=await fetch(u,{signal:c.signal});if(q.ok)got[u]=URL.createObjectURL(await q.blob());}catch(e){}}}
-const texts=()=>[...L.words.map(w=>w.w),...L.build.flatMap(g=>[...g.heads,...g.things.flatMap(t=>[t.t,g.heads[t.h]+' '+t.t+'.'])]),...L.quiz.map(q=>q.say||q.s)];
-if(WEB)setTimeout(()=>{warm([...L.words.map(w=>VOICE[w.w].u),...new Set([...L.words.map(w=>IMG[w.im]),...L.scenes.map(c=>IMG[c.im])])]).then(()=>{warm(L.scenes.map(c=>'film/'+c.clip+'.mp4')).then(()=>warm(texts().map(t=>VOICE[t].u))).then(()=>warm(Object.values(VOICE).map(v=>v.u)));});},300);
+async function warm(list,n=4){list=[...new Set(list)].filter(u=>!got[u]);const one=async()=>{for(let u;u=list.shift();)try{const q=await fetch(u);if(q.ok)got[u]=URL.createObjectURL(await q.blob());}catch(e){}};await Promise.all(Array.from({length:n},one));}
+/* films come one at a time; the one the student is looking at goes first. Until it is here the sentence is read over the picture. */
+let want=null,busy=null,filmHere=()=>{};
+const films=L.scenes.map(c=>'film/'+c.clip+'.mp4'),chip=n=>{stage.dataset.load=want&&!got[want]?`المقطع يحمّل ${n}٪`:'';};
+async function fetchFilms(){let fails=0;for(;;){const u=want&&!got[want]?want:films.find(f=>!got[f]);if(!u||fails>4)return;const c=new AbortController();busy={u,c};
+  try{const q=await fetch(u,{signal:c.signal});if(!q.ok)throw 0;const all=+q.headers.get('content-length')||1.2e6,rd=q.body.getReader(),parts=[];let k=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);k+=value.length;if(u===want)chip(Math.min(99,Math.round(k/all*100)));}
+    got[u]=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));fails=0;chip(0);if(u===want)filmHere();}
+  catch(e){if(e.name!=='AbortError'){fails++;await new Promise(r=>setTimeout(r,2500));}}}}
+const voices=t=>t.map(k=>VOICE[k]&&VOICE[k].u).filter(Boolean);
+if(WEB)setTimeout(async()=>{await Promise.all([warm(voices(L.words.map(w=>w.w))),warm(L.words.map(w=>IMG[w.im]),1)]);
+  await warm([IMG.v1,...voices(LINES.map(l=>l.t)),...voices(L.build.flatMap(g=>[...g.heads,...g.things.flatMap(t=>[t.t,g.heads[t.h]+' '+t.t+'.'])])),...voices(L.quiz.map(q=>q.say||q.s)),...L.scenes.map(c=>IMG[c.im])]);
+  await fetchFilms();warm(Object.values(VOICE).map(v=>v.u));},300);
 
 /* ---------- sounds ---------- */
 let ac;const tone=(f,at=0,d=.18,v=.1,ty='sine')=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02);}catch(e){}};
@@ -111,11 +119,11 @@ const au=new Audio();let run=0,raf=0,tm=0;
 const stop=()=>{run++;cancelAnimationFrame(raf);clearTimeout(tm);au.pause();film.pause();try{speechSynthesis.cancel();}catch(e){}document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));document.querySelectorAll('#au .on').forEach(e=>e.classList.remove('on'));};
 const light=(ws,j)=>ws.forEach((w,i)=>w.classList.toggle('now',i===j));
 /* say one text; ws = the word elements that light up with it */
-function say(t,{slow=false,ws=[],done}={}){stop();const me=run,v=VOICE[t],end=()=>{if(me!==run)return;cancelAnimationFrame(raf);clearTimeout(tm);light(ws,-1);document.querySelectorAll('#au .on').forEach(e=>e.classList.remove('on'));done&&done();};
+function say(t,{slow=false,ws=[],done,wait=15000}={}){stop();const me=run,v=VOICE[t],end=()=>{if(me!==run)return;cancelAnimationFrame(raf);clearTimeout(tm);light(ws,-1);document.querySelectorAll('#au .on').forEach(e=>e.classList.remove('on'));done&&done();};
   if(!v){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=slow?.6:.85;u.onend=end;speechSynthesis.speak(u);}catch(e){}tm=setTimeout(end,1500+t.length*90);return;}
   au.src=v.u?src(v.u):'data:audio/mpeg;base64,'+v.a;au.defaultPlaybackRate=au.playbackRate=slow?L.rate:1;au.preservesPitch=au.webkitPreservesPitch=true;au.onended=end;
   const tick=()=>{if(me!==run)return;const ms=au.currentTime*1000;let j=0;while(j+1<v.w.length&&v.w[j+1]<=ms)j++;light(ws,ws.length===1?0:j);raf=requestAnimationFrame(tick);};
-  const len=v.d||v.a.length*.75/6;au.play().then(()=>{if(me!==run)return;clearTimeout(tm);tm=setTimeout(end,len*(slow?1.5:1)+2500);tick();}).catch(e=>{if(me===run&&e.name!=='AbortError')end();});tm=setTimeout(end,len*(slow?1.5:1)+15000);}
+  const len=v.d||v.a.length*.75/6;au.play().then(()=>{if(me!==run)return;clearTimeout(tm);tm=setTimeout(end,len*(slow?1.5:1)+2500);tick();}).catch(e=>{if(me===run&&e.name!=='AbortError')end();});tm=setTimeout(end,len*(slow?1.5:1)*0+wait);}
 const wordKey=w=>{w=w.replace(/[^A-Za-z']/g,'');return VOICE[w]?w:w.toLowerCase();};
 
 /* ---------- the picture: a camera that glides to one part ---------- */
@@ -127,19 +135,19 @@ new ResizeObserver(()=>{if(cam)aim(cam[0],cam[1],true);}).observe(stage);
 const nothing=t=>{$('#no').classList.toggle('on',!!t);$('#no i').textContent=t||'';};
 
 /* ---------- film: plays one sentence of the scene, then waits ---------- */
-const urls={};function openFilm(id){if(film.dataset.id===id)return;film.dataset.id=id;film.classList.remove('on');if(WEB){const u=film.dataset.u='film/'+id+'.mp4';if(busy&&busy.u===u&&!got[u])busy.c.abort();urls[id]=src(u);}else if(!urls[id]){const s=atob($('#clip-'+id).textContent),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);urls[id]=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));}film.src=urls[id];film.style.objectPosition={s1:'50%',s2:'82%',s3:'45%',s4:'50%'}[id];film.load();}
-function playLine(n,slow,ws){stop();const me=run,l=LINES[n],T=CLIPS[L.scenes[l.i].clip][l.k],from=Math.max(0,T.w[0]-160)/1000,to=(T.e+220)/1000,now=film.currentTime;
+const urls={};function openFilm(id){if(WEB){const u='film/'+id+'.mp4';if(want!==u){want=u;chip(0);if(busy&&busy.u!==u&&!got[u])busy.c.abort();}if(!got[u]){film.classList.remove('on');film.dataset.id='';return false;}urls[id]=got[u];}
+  if(film.dataset.id===id)return true;film.dataset.id=id;film.classList.remove('on');if(!urls[id]){const s=atob($('#clip-'+id).textContent),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);urls[id]=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));}film.src=urls[id];film.style.objectPosition={s1:'50%',s2:'82%',s3:'45%',s4:'50%'}[id];film.load();return true;}
+function playLine(n,slow,ws){stop();if(!openFilm(L.scenes[LINES[n].i].clip))return say(LINES[n].t,{slow,ws,done:()=>next.classList.add('go')});const me=run,l=LINES[n],T=CLIPS[L.scenes[l.i].clip][l.k],from=Math.max(0,T.w[0]-160)/1000,to=(T.e+220)/1000,now=film.currentTime;
   const near=now<=from&&from-now<1.3&&(now>0||from<.5);const start=()=>{if(me!==run)return;if(!near)film.currentTime=from;film.playbackRate=slow?L.rate:1;film.preservesPitch=film.webkitPreservesPitch=true;
     const tick=()=>{if(me!==run)return;const ms=film.currentTime*1000;if(film.readyState>1&&!film.seeking)film.classList.add('on');let j=-1;while(j+1<T.w.length&&T.w[j+1]<=ms)j++;light(ws,ms>T.e?-1:j);if(film.currentTime>=to||film.ended){film.pause();stop();next.classList.add('go');return;}raf=requestAnimationFrame(tick);};
     film.play().then(tick).catch(e=>{if(me===run&&e.name!=='AbortError'&&e.name!=='NotAllowedError')say(l.t,{slow,ws});});};
   film.readyState>=1?start():film.addEventListener('loadedmetadata',start,{once:true});}
 
 /* ---------- moving through the lesson ---------- */
-for(const e of ['waiting','loadstart'])film.addEventListener(e,()=>stage.classList.add('load'));for(const e of ['playing','canplay','pause','error'])film.addEventListener(e,()=>stage.classList.remove('load'));
 let again=()=>{};
 function open(s,p){stop();P.s=s;P.p=p;save();app.dataset.v=VIEWS[s];body.innerHTML='';body.scrollTop=0;nothing();next.textContent='التالي';next.className='main';$('#bBack').style.display=s||p?'':'none';$('#au').style.display='';
   $('#steps').innerHTML=NAMES.map((n,i)=>`<li class="${i===s?'n':P.done.includes(i)||i<s?'d':''}"${i===s?' aria-current="step"':''}>${n}</li>`).join('');$('#cnt').textContent=`${p+1} / ${N[s]}`;
-  if(s!==1){film.classList.remove('on');}[words,listen,build,quiz][s](p);}
+  if(s!==1){film.classList.remove('on');want=null;chip(0);}[words,listen,build,quiz][s](p);}
 function forward(){tone(520,0,.06,.05);if(P.p+1<N[P.s])return open(P.s,P.p+1);if(!P.done.includes(P.s))P.done.push(P.s);save();P.s<3?open(P.s+1,0):end();}
 function back(){if(P.p)open(P.s,P.p-1);else if(P.s)open(P.s-1,N[P.s-1]-1);}
 next.onclick=()=>app.dataset.v==='pair'?home():forward();$('#bBack').onclick=()=>app.dataset.v==='pair'?end():back();$('#bX').onclick=()=>home();
@@ -149,7 +157,8 @@ addEventListener('keydown',e=>{if(!VIEWS.includes(app.dataset.v)||e.target.close
 function words(p){const w=L.words[p];aim(w.im,w.c);const b=el('div','en big in');b.textContent=w.w;body.append(b,el('p','mean',w.ar));again=slow=>say(w.w,{slow});again(false);}
 
 const wordRow=(t,cls)=>{const d=el('div','en sen '+cls);t.split(' ').forEach((w,i)=>{if(i)d.append(' ');const b=el('button');b.textContent=w;b.onclick=()=>say(wordKey(w),{ws:[b]});d.append(b);});return d;};
-function listen(p){const l=LINES[p],sc=L.scenes[l.i];aim(sc.im,null,true);openFilm(sc.clip);const d=wordRow(l.t,'in');body.append(d,el('p','mean',l.ar),el('p','tip','انقر أي كلمة حتى تسمعها وحدها'));again=slow=>playLine(p,slow,[...d.children]);again(false);}
+function listen(p){const l=LINES[p],sc=L.scenes[l.i];aim(sc.im,null,true);const d=wordRow(l.t,'in');body.append(d,el('p','mean',l.ar),el('p','tip','انقر أي كلمة حتى تسمعها وحدها'));again=slow=>playLine(p,slow,[...d.children]);again(false);
+  filmHere=()=>{if(P.s===1&&P.p===p&&app.dataset.v==='listen'&&au.paused)again(false);};}
 
 function build(p){const G=L.build[p];let th=null,hd=null,full=null;const slots=el('div','slots'),mean=el('p','mean'),H=el('div','chips heads'),T=el('div','chips things'),rule=el('div','rule',G.rule);
   const made=()=>G.things.filter((x,i)=>P.built[p+'.'+i]).length,ready=()=>{const f=made()===G.things.length;next.className='main'+(f?' go':' wait');};
@@ -160,7 +169,7 @@ function build(p){const G=L.build[p];let th=null,hd=null,full=null;const slots=e
   const check=()=>{if(th==null||hd==null)return;const x=G.things[th];if(x.h!==hd){bad();rule.className='rule bad shake';rule.innerHTML=x.no;const b=H.children[hd];b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);hd=null;draw();return;}
     full=G.heads[hd]+' '+x.t+'.';P.built[p+'.'+th]=1;save();good();draw();rule.className='rule in';rule.innerHTML=x.ok;ready();say(full,{ws:all()});};
   const pick=(what,i)=>{if(full){full=null;what==='t'?hd=null:th=null;}if(what==='t'){th=i;const x=G.things[i];aim(x.im,x.c);nothing(x.neg?x.t.replace(/^(a|any) /,''):'');}else hd=i;rule.className='rule';rule.innerHTML=G.rule;draw();
-    const t=what==='t'?G.things[i].t:G.heads[i];say(t,{done:check});};
+    const t=what==='t'?G.things[i].t:G.heads[i];say(t,{done:check,wait:1800});};
   G.heads.forEach((h,i)=>{const b=el('button','chip');b.textContent=h;b.onclick=()=>pick('h',i);H.append(b);});
   G.things.forEach((x,i)=>{const b=el('button','chip',G.mark?`<em class="${x.neg?'x':''}">${x.neg?'✗':'✓'}</em>`:'');b.append(x.t);b.onclick=()=>pick('t',i);T.append(b);});
   aim(G.things[0].im,null);body.append(slots,mean,H,T,rule);draw();ready();
@@ -188,6 +197,6 @@ function end(){stop();film.classList.remove('on');nothing();app.dataset.v='end';
 function pair(){stop();app.dataset.v='pair';body.innerHTML='';$('#steps').innerHTML='';$('#cnt').textContent='';next.textContent='خلصنا';next.className='main';$('#bBack').style.display='';const g=el('div','g9');
   L.words.slice(0,9).forEach(w=>{const k=1920/w.c[2],b=el('button','',`<i style="background:url(${src(IMG[w.im])}) ${w.c[0]/(1920-w.c[2])*100}% ${w.c[1]/(1084-w.c[2])*100}%/${k*100}% auto"></i>`);b.append(w.w);b.onclick=()=>{say(w.w);g.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));b.classList.add('on');};g.append(b);});
   const r=el('p','en');r.textContent=L.pair[0];body.append(r,el('p','mean',L.pair[1]),g);}
-home();window.__t={P,open,home,end,pair,film,au,N,L};
+home();window.__t={got,P,open,home,end,pair,film,au,N,L};
 }
 </script></body></html>
