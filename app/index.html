@@ -298,7 +298,7 @@ const lessonOf=id=>CAT.units.flatMap(u=>u.lessons).find(l=>l.id===id);
 function home(){clean();deeper(1);app.dataset.v='home';$('#steps').innerHTML='';$('#cnt').textContent='';const H=L.home||{},first=[0,1,2,3].find(i=>N[i]);aim(H.im||(L.scenes[0]||L.words[0]).im,H.c||null);const all=P.fin,some=!all&&(P.p||P.done.length||P.s>first);
   const h=el('h1','en');h.textContent=L.title;const go=el('button','main full',some?'كمّل من وين وصلت':'ابدأ الدرس');go.onclick=()=>some?open(P.s,P.p):open(first,0);
   const notes=H.notes||[`${N[0]} كلمات ويّا صورها`,`${N[1]} جملة ويّا صوتها`,'ابني الجملة بنفسك',`${N[3]} أسئلة قصيرة`],l=el('div','list');let n=0;NAMES.forEach((t,i)=>N[i]&&l.append(row(++n,t,notes[i],P.done.includes(i),()=>open(i,0))));
-  body.append(h,el('p','sub',META.sub),go,l);probe=null;fit();}
+  body.append(h,el('p','sub',`الوحدة ${CAT.units.find(u=>u.lessons.includes(lessonOf(ID))).unit}، الدرس ${lessonOf(ID).lesson}`),go,l);probe=null;fit();}
 function end(){clean();app.dataset.v='end';const E=L.end||{};aim(E.im||(L.scenes[L.scenes.length-1]||L.words[0]).im,E.c||null);win();const n=Object.values(P.right).filter(Boolean).length;
   const all=CAT.units.flatMap(u=>u.lessons),nx=all[all.findIndex(l=>l.id===ID)+1],go=el('button','main full',nx&&nx.files?'الدرس التالي':'رجوع للدروس');go.onclick=()=>nx&&nx.files?enter(nx.id):up(0);
   const l=el('div','list');if(N[3])l.append(row('↻','عيد التمرين',`${N[3]} أسئلة`,0,()=>{P.right={};open(3,0);}));if(L.pair)l.append(row('2','نشاط ويّا زميلك','اختياري',0,pair));if(nx&&nx.files)l.append(row('≡','كل الدروس','',0,()=>up(0)));
