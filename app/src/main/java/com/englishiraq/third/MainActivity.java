@@ -100,6 +100,19 @@ public class MainActivity extends Activity {
         net = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
         if (Build.VERSION.SDK_INT >= 24) try { net.registerDefaultNetworkCallback(onNet); } catch (RuntimeException e) { /* the button still works */ }
         checkShell();
+        checkWebView();
+    }
+
+    /* the book's page needs a web view from 2022 or later (105); phones that never updated it get one hint per opening */
+    private void checkWebView() {
+        if (BuildConfig.DEBUG && !getIntent().hasExtra("gate")) return;
+        try {
+            android.content.pm.PackageInfo p = WebViewCompat.getCurrentWebViewPackage(this);
+            if (p == null || Integer.parseInt(p.versionName.split("\\.")[0]) >= 105) return;
+            Uri store = Uri.parse("https://play.google.com/store/apps/details?id=" + p.packageName);
+            new AlertDialog.Builder(this).setMessage(R.string.old_web)
+                    .setPositiveButton(R.string.update, (d, w) -> open(store)).setNegativeButton(R.string.later, null).show();
+        } catch (RuntimeException e) { /* unknown version: nothing to say */ }
     }
 
     private void makeWeb() {
@@ -221,15 +234,17 @@ public class MainActivity extends Activity {
     /* the page moves back inside a lesson through its own history; on the first screen Back leaves the app */
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() {
-        if (gate == null && !failed && web.canGoBack()) web.goBack(); else moveTaskToBack(true);
+        if (gate != null || failed) { moveTaskToBack(true); return; }
+        /* asked of the page itself: the web view's own back skips steps made without a tap */
+        web.evaluateJavascript("(function(){if(history.state&&history.state.lv>0){history.back();return 1}return 0})()", r -> { if (!"1".equals(r)) moveTaskToBack(true); });
     }
 
     @Override protected void onStart() {
         super.onStart();
         web.onResume();
-        /* an app left open for days would never ask for the new version: on the lessons list, look again */
+        /* an app left open for days would never ask for the new version: look again, at once on the lessons list, or when the student comes back to it */
         if (leftAt > 0 && SystemClock.elapsedRealtime() - leftAt > REFRESH_AFTER)
-            web.evaluateJavascript("(function(){var a=document.getElementById('app');if(navigator.onLine&&a&&a.dataset.v==='menu')location.reload()})()", null);
+            web.evaluateJavascript("(function f(){var a=document.getElementById('app');if(!a)return;if(navigator.onLine&&a.dataset.v==='menu')location.reload();else{clearTimeout(window.__again);window.__again=setTimeout(f,2000)}})()", null);
     }
 
     @Override protected void onStop() {

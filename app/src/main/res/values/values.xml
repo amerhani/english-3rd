@@ -4,6 +4,8 @@
   <string name="first_net">أول مرة يحتاج إنترنت.\nشغّل الإنترنت وانقر «جرب مرة ثانية».</string>
   <string name="retry">جرب مرة ثانية</string>
   <string name="new_app">اكو نسخة جديدة من التطبيق. دروسك المحفوظة تبقى.</string>
+  <string name="old_web">جزء بموبايلك اسمه Android System WebView قديم، وممكن الصور والمقاطع ما تطلع زين. حدّثه من المتجر، مرة وحدة بس.</string>
+  <string name="update">حدّثه</string>
   <string name="get_it">نزّلها</string>
   <string name="later">بعدين</string>
   <string name="gate_text">حتى تبدي، كمّل بحساب Google الموجود بموبايلك. مرة وحدة بس، وبعدها الكتاب يشتغل حتى بدون إنترنت.</string>

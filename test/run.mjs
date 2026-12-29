@@ -20,6 +20,8 @@ const until=async(x,s)=>{for(let i=0;i<s;i++){if(await js(x)===true)return true;
 const start=async()=>{sh(`am start -W -n ${PKG}/.MainActivity --es url ${URL0}`);await attach();await until('!!(window.__t&&document.getElementById("app").dataset.v==="menu")',60);};
 const ALL='(()=>{const l=__t.CAT.units[0].lessons.flatMap(l=>l.files.map(f=>"lessons/"+l.id+"/"+f[0]));return l.every(f=>__t.have.has(f))})()';
 const ui=()=>{try{sh('uiautomator dump /sdcard/u.xml');return sh('cat /sdcard/u.xml');}catch(e){return '';}};
+const tap=t=>{const m=new RegExp(`text="${t}"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`).exec(ui());if(m)sh(`input tap ${(+m[1]+ +m[3])/2} ${(+m[2]+ +m[4])/2}`);return !!m;};
+const hint=()=>{if(ui().includes('Android System WebView')){say('hint about the old web view: closed '+tap('بعدين'));}};
 try{
   say('Android '+sh('getprop ro.build.version.release').trim()+' WebView '+(sh('dumpsys webviewupdate').match(/Current WebView package.*/)||[''])[0]);
   adb('install','-r',DBG);net(true);await start();await zz(4000);shot('1-first');
@@ -35,17 +37,18 @@ try{
   sh('input keyevent 4');await zz(1500);ok(await js('document.getElementById("app").dataset.v')==='home','Back: from the step to the lesson');
   sh('input keyevent 4');await zz(1500);ok(await js('document.getElementById("app").dataset.v')==='menu','Back: from the lesson to the list');
   sh('input keyevent 4');await zz(1500);ok(!/ResumedActivity.*com\.englishiraq/.test(sh('dumpsys activity activities')),'Back on the list leaves the app');
+  await start();await js('__t.enter("u1l2")');await until('document.getElementById("app").dataset.v==="home"',15);await js('__t.open(0,0)');sh('input keyevent 3');
   // an update is published while the app stays open in the background
-  v2=true;net(true);hits=[];await zz(9000);await start();ok(await until('document.title==="VERSION TWO"',40),'app was left open: the published change arrives');
+  v2=true;net(true);hits=[];await zz(9000);sh(`am start -W -n ${PKG}/.MainActivity`);await attach();await zz(4000);ok(await js('document.title')!=='VERSION TWO','an open lesson is not interrupted');sh('input keyevent 4');await zz(1500);sh('input keyevent 4');ok(await until('document.title==="VERSION TWO"',40),'back on the list: the published change arrives');
   ok(await until(ALL,60),'changed lesson file arrives');await zz(1500);shot('6-updated');const L=hits.filter(h=>h.includes('/lessons/'));say('lesson files fetched: '+JSON.stringify(L));ok(L.length===1&&L[0]===changed,'only the changed file was downloaded again');
   net(false);sh(`am force-stop ${PKG}`);await zz(1500);await start();ok(await js('document.title')==='VERSION TWO','no internet after the update: the new version opens');
   adb('uninstall',PKG);
   // the sign-in screen (no Google account on an emulator, so only the screen and its way out are checked)
-  net(true);adb('install','-r',DBG);sh(`am start -W -n ${PKG}/.MainActivity --es url ${URL0} --es gate 1`);await zz(6000);shot('a-sign-in');
-  const tap=t=>{const m=new RegExp(`text="${t}"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`).exec(ui());if(m)sh(`input tap ${(+m[1]+ +m[3])/2} ${(+m[2]+ +m[4])/2}`);return !!m;};
+  net(true);adb('install','-r',DBG);sh(`am start -W -n ${PKG}/.MainActivity --es url ${URL0} --es gate 1`);await zz(6000);hint();await zz(1500);shot('a-sign-in');
+  
   ok(tap('المتابعة بحساب Google'),'sign-in screen shows');await zz(7000);shot('b-sign-in-no-account');say('way out offered: '+tap('كمّل بدون حساب'));await zz(2500);shot('c-after');net(false);adb('uninstall',PKG);
   // the release build with the real public address
-  adb('install','-r',REL);sh(`am start -W -n ${PKG}/.MainActivity`);await zz(6000);shot('7-release-no-internet');
+  adb('install','-r',REL);sh(`am start -W -n ${PKG}/.MainActivity`);await zz(6000);hint();await zz(1500);shot('7-release-no-internet');
   ok(ui().includes('جرب مرة ثانية'),'first opening without internet: clear message');
   net(true);await zz(45000);shot('8-release-live');ok(!ui().includes('جرب مرة ثانية'),'internet back: the live book opens by itself');
   sh('settings put system accelerometer_rotation 0');sh('settings put system user_rotation 1');await zz(4000);shot('9-release-landscape');sh('settings put system user_rotation 0');
