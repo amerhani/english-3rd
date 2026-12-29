@@ -6,6 +6,12 @@
   <string name="new_app">اكو نسخة جديدة من التطبيق. دروسك المحفوظة تبقى.</string>
   <string name="get_it">نزّلها</string>
   <string name="later">بعدين</string>
+  <string name="gate_text">حتى تبدي، كمّل بحساب Google الموجود بموبايلك. مرة وحدة بس، وبعدها الكتاب يشتغل حتى بدون إنترنت.</string>
+  <string name="gate_go">المتابعة بحساب Google</string>
+  <string name="gate_why">نستعمل الحساب بس حتى نحسب عدد المشتركين.</string>
+  <string name="gate_net">ما كمل التسجيل. تأكد من الإنترنت وجرب مرة ثانية.</string>
+  <string name="gate_none">ما كدرنا نستعمل حساب Google بهذا الموبايل. جرب مرة ثانية، أو كمّل بدون حساب.</string>
+  <string name="gate_skip">كمّل بدون حساب</string>
   <color name="navy">#14213d</color>
   <style name="App" parent="android:Theme.Material.Light.NoActionBar">
     <item name="android:windowBackground">@color/navy</item>

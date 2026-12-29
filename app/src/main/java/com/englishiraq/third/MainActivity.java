@@ -4,7 +4,12 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Outline;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.Uri;
@@ -14,6 +19,7 @@ import android.os.SystemClock;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
 import android.view.WindowInsets;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceError;
@@ -23,7 +29,9 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.webkit.WebViewCompat;
@@ -53,7 +61,7 @@ public class MainActivity extends Activity {
 
     private FrameLayout root;
     private WebView web;
-    private View offline;
+    private View offline, gate;
     private String home = LIVE;
     private boolean failed, early, asked;
     private long leftAt;
@@ -85,6 +93,8 @@ public class MainActivity extends Activity {
         makeWeb();
         root.addView(offline);
         load();
+        if (SignIn.needed(this) || BuildConfig.DEBUG && getIntent().hasExtra("gate")) { gate = gateScreen(); root.addView(gate); web.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS); }
+        else SignIn.retry(this);
         net = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
         if (Build.VERSION.SDK_INT >= 24) try { net.registerDefaultNetworkCallback(onNet); } catch (RuntimeException e) { /* the button still works */ }
         checkShell();
@@ -154,12 +164,62 @@ public class MainActivity extends Activity {
         return l;
     }
 
+    private TextView text(int id, float size, int color) {
+        TextView t = new TextView(this);
+        t.setText(id); t.setTextColor(color); t.setTextSize(size); t.setGravity(Gravity.CENTER); t.setLineSpacing(0, 1.3f);
+        return t;
+    }
+
+    private View gateScreen() {
+        float d = getResources().getDisplayMetrics().density;
+        int p = Math.round(24 * d);
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL); l.setGravity(Gravity.CENTER); l.setPadding(p, p, p, p);
+        ImageView im = new ImageView(this);
+        im.setImageResource(R.drawable.icon_full);
+        im.setOutlineProvider(new ViewOutlineProvider() { @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), 24 * d); } });
+        im.setClipToOutline(true);
+        l.addView(im, new LinearLayout.LayoutParams(Math.round(128 * d), Math.round(128 * d)));
+        TextView title = text(R.string.app_name, 25, Color.WHITE), msg = text(R.string.gate_text, 17, Color.WHITE), why = text(R.string.gate_why, 14, 0xFFB8C4DC);
+        title.setTypeface(null, Typeface.BOLD);
+        Button go = new Button(this), skip = new Button(this, null, android.R.attr.borderlessButtonStyle);
+        go.setText(R.string.gate_go); go.setTextSize(18); go.setAllCaps(false); go.setTextColor(0xFF14213D); go.setPadding(p, 0, p, 0); go.setMinHeight(Math.round(56 * d));
+        GradientDrawable bg = new GradientDrawable(); bg.setColor(Color.WHITE); bg.setCornerRadius(28 * d);
+        go.setBackground(new RippleDrawable(ColorStateList.valueOf(0x3314213D), bg, null));
+        skip.setText(R.string.gate_skip); skip.setTextSize(16); skip.setAllCaps(false); skip.setTextColor(Color.WHITE); skip.setMinHeight(Math.round(48 * d)); skip.setVisibility(View.GONE);
+        go.setOnClickListener(v -> {
+            go.setEnabled(false); go.setAlpha(.6f);
+            SignIn.start(this, r -> {
+                go.setEnabled(true); go.setAlpha(1);
+                if (r == SignIn.IN) closeGate();
+                else if (r == SignIn.NO_NET) msg.setText(R.string.gate_net);
+                else if (r == SignIn.NO_GOOGLE) { msg.setText(R.string.gate_none); skip.setVisibility(View.VISIBLE); }
+            });
+        });
+        skip.setOnClickListener(v -> { SignIn.skip(this); closeGate(); });
+        for (View v : new View[]{title, msg, go, why, skip}) {
+            LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(v == go ? -2 : -1, -2);
+            q.topMargin = Math.round((v == go ? 24 : 14) * d);
+            l.addView(v, q);
+        }
+        ScrollView s = new ScrollView(this);
+        s.setFillViewport(true); s.setBackgroundColor(getColor(R.color.navy)); s.setClickable(true);
+        s.addView(l, new ViewGroup.LayoutParams(-1, -1));
+        s.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
+        return s;
+    }
+
+    private void closeGate() {
+        root.removeView(gate); gate = null;
+        web.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
+    }
+
     private void open(Uri u) { try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (ActivityNotFoundException e) { /* no browser */ } }
 
     /* the page moves back inside a lesson through its own history; on the first screen Back leaves the app */
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() {
-        if (!failed && web.canGoBack()) web.goBack(); else moveTaskToBack(true);
+        if (gate == null && !failed && web.canGoBack()) web.goBack(); else moveTaskToBack(true);
     }
 
     @Override protected void onStart() {
