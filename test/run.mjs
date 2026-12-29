@@ -19,7 +19,7 @@ const js=x=>new Promise(r=>{const n=++id;wait[n]=m=>r(m.result&&m.result.result?
 const until=async(x,s)=>{for(let i=0;i<s;i++){if(await js(x)===true)return true;await zz(1000);}return false;};
 const start=async()=>{sh(`am start -W -n ${PKG}/.MainActivity --es url ${URL0}`);await attach();await until('!!(window.__t&&document.getElementById("app").dataset.v==="menu")',60);};
 const ALL='(()=>{const l=__t.CAT.units[0].lessons.flatMap(l=>l.files.map(f=>"lessons/"+l.id+"/"+f[0]));return l.every(f=>__t.have.has(f))})()';
-const ui=()=>{try{sh('uiautomator dump /sdcard/u.xml');return sh('cat /sdcard/u.xml');}catch(e){return '';}};
+const ui=()=>{for(let i=0;i<4;i++)try{sh('rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml');return sh('cat /sdcard/u.xml');}catch(e){}say('screen could not be read');return '';};
 const tap=t=>{const m=new RegExp(`text="${t}"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`).exec(ui());if(m)sh(`input tap ${(+m[1]+ +m[3])/2} ${(+m[2]+ +m[4])/2}`);return !!m;};
 const hint=()=>{if(ui().includes('Android System WebView')){say('hint about the old web view: closed '+tap('بعدين'));}};
 try{
