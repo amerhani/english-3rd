@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">English for Iraq 3</string>
+  <string name="first_net">أول مرة يحتاج إنترنت.\nشغّل الإنترنت وانقر «جرب مرة ثانية».</string>
+  <string name="retry">جرب مرة ثانية</string>
+  <string name="new_app">اكو نسخة جديدة من التطبيق. دروسك المحفوظة تبقى.</string>
+  <string name="get_it">نزّلها</string>
+  <string name="later">بعدين</string>
+  <color name="navy">#14213d</color>
+  <style name="App" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@color/navy</item>
+    <item name="android:statusBarColor">@color/navy</item>
+    <item name="android:navigationBarColor">@color/navy</item>
+    <item name="android:colorAccent">#2a9d8f</item>
+  </style>
+</resources>

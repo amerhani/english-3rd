@@ -1,0 +1,44 @@
+name: Android app
+on: { push: { branches: [android-app] } }
+permissions: { contents: write }
+concurrency: { group: android, cancel-in-progress: true }
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, max-parallel: 2, matrix: { api: [34, 29] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: site, sparse-checkout: app }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Build
+        run: |
+          curl -sSLo /tmp/g.zip https://services.gradle.org/distributions/gradle-8.14.3-bin.zip && unzip -q /tmp/g.zip -d /tmp
+          /tmp/gradle-8.14.3/bin/gradle --no-daemon assembleDebug assembleRelease
+          mkdir -p out && cp app/build/outputs/apk/release/app-release-unsigned.apk out/unsigned.apk
+          B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $B/zipalign -p -f 4 out/unsigned.apk /tmp/r.apk
+          $B/apksigner sign --ks ~/.android/debug.keystore --ks-pass pass:android --out /tmp/release-test.apk /tmp/r.apk
+      - name: Allow KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_4
+          disk-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: node test/run.mjs site app/build/outputs/apk/debug/app-debug.apk /tmp/release-test.apk out
+      - name: Keep results
+        if: always()
+        run: |
+          mkdir -p out && cd out && git init -q -b r . && git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A && git commit -qm "results api ${{ matrix.api }} for $GITHUB_SHA"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY r:android-results-${{ matrix.api }}
