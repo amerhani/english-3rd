@@ -24,6 +24,10 @@ const tap=t=>{const m=new RegExp(`text="${t}"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[
 const hint=()=>{if(ui().includes('Android System WebView')){say('hint about the old web view: closed '+tap('بعدين'));}};
 try{
   say('Android '+sh('getprop ro.build.version.release').trim()+' WebView '+(sh('dumpsys webviewupdate').match(/Current WebView package.*/)||[''])[0]);
+  if(process.env.LOOK){adb('install','-r',DBG);net(true);await start();await js('__t.enter("u1l2")');await until('document.getElementById("app").dataset.v==="home"',30);await zz(9000);
+    const see=()=>js('(()=>{const p=document.getElementById("pic"),s=document.getElementById("stage"),r=e=>{const b=e.getBoundingClientRect();return [b.x,b.y,b.width,b.height].map(Math.round)};return JSON.stringify({fit:document.getElementById("app").dataset.fit,stage:r(s),pic:r(p),n:p.dataset.n,ok:p.complete,w:p.naturalWidth,t:p.style.transform,bg:s.style.backgroundImage.slice(0,60)})})()');
+    for(const [a,b,n] of [[2,0,'build'],[3,0,'quiz-after-build'],[0,0,'words'],[3,0,'quiz-direct'],[3,1,'quiz-2'],[3,0,'quiz-back']]){await js(`__t.open(${a},${b})`);await zz(3000);say(n+' '+await see());shot('q-'+n);}
+    srv.close();process.exit(0);}
   if(!process.env.ONLY_GATE){
   adb('install','-r',DBG);net(true);await start();await zz(4000);shot('1-first');
   say('UA '+await js('navigator.userAgent'));ok(await js('navigator.standalone')===true,'the book sees an installed app');ok(await js('document.querySelector(".inst")===null')===true,'no "install" or "open in Chrome" row');
