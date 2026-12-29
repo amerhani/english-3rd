@@ -8,7 +8,8 @@ android {
     buildConfigField 'String', 'FB_API_KEY', "\"${findProperty('fbKey') ?: ''}\""
     buildConfigField 'String', 'FB_WEB_CLIENT', "\"${findProperty('fbClient') ?: ''}\"" }
   buildFeatures { buildConfig true }
-  buildTypes { release { minifyEnabled true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt') } }
+  buildTypes { debug { buildConfigField 'String', 'FB_API_KEY', '"test"'; buildConfigField 'String', 'FB_WEB_CLIENT', '"1-test.apps.googleusercontent.com"' }
+    release { minifyEnabled true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt') } }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
   lint { abortOnError false; checkReleaseBuilds false }
 }

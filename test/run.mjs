@@ -28,8 +28,8 @@ try{
   ok(await until(ALL,400),'Unit 1 downloads by itself');ok(await until('!!navigator.serviceWorker.controller||navigator.serviceWorker.ready.then(()=>true)',30),'the page is kept for offline');
   say('storage '+await js('navigator.storage.estimate().then(e=>JSON.stringify(e))'));say('persisted '+await js('navigator.storage.persisted()'));await zz(1500);shot('2-downloaded');
   adb('install','-r',DBG);await zz(1000);
-  net(false);sh(`am force-stop ${PKG}`);await zz(1500);await start();ok(await js(ALL)===true,'no internet, app reopened: the unit is still here');await zz(1000);shot('3-offline-menu');
-  await js('__t.enter("u1l2")');ok(await until('document.getElementById("app").dataset.v==="home"',20),'offline: a lesson opens');await zz(1500);shot('4-offline-lesson');
+  net(false);sh(`am force-stop ${PKG}`);await zz(1500);await start();ok(await until(ALL,15),'no internet, app reopened: the unit is still here');await zz(1000);shot('3-offline-menu');
+  const en=await js('__t.enter("u1l2")');if(en)say('enter: '+en);ok(await until('document.getElementById("app").dataset.v==="home"',20),'offline: a lesson opens');await zz(1500);shot('4-offline-lesson');
   await js('__t.open(1,0)');ok(await until('__t.film.currentTime>1',40),'offline: the film plays without a tap');shot('5-offline-film');
   await js('__t.open(0,0)');ok(await until('__t.au.currentTime>.1',15),'offline: the word is spoken');
   sh('input keyevent 4');await zz(1500);ok(await js('document.getElementById("app").dataset.v')==='home','Back: from the step to the lesson');

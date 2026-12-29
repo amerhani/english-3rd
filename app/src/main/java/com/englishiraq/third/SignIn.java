@@ -48,6 +48,7 @@ final class SignIn {
 
     static void start(Activity a, Done done) {
         Context app = a.getApplicationContext();
+        if (!on()) { done.result(NO_GOOGLE); return; }
         GetCredentialRequest q = new GetCredentialRequest.Builder()
                 .addCredentialOption(new GetSignInWithGoogleOption.Builder(BuildConfig.FB_WEB_CLIENT).build()).build();
         CredentialManager.create(a).getCredentialAsync(a, q, new CancellationSignal(), Runnable::run,

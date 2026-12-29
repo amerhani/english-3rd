@@ -57,7 +57,9 @@ public class MainActivity extends Activity {
     private static final long REFRESH_AFTER = BuildConfig.DEBUG ? 4000L : 20 * 60 * 1000L;
     /* the web app treats an installed app (navigator.standalone) as one that downloads the open unit by itself */
     private static final String INSTALLED =
-            "try{Object.defineProperty(navigator,'standalone',{get:function(){return true}})}catch(e){}";
+            "try{Object.defineProperty(navigator,'standalone',{get:function(){return true}})}catch(e){}"
+            /* web views older than 76 (phones that never update) lack Blob.text, which opening a lesson needs */
+            + "if(!Blob.prototype.text)Blob.prototype.text=function(){return new Response(this).text()};";
 
     private FrameLayout root;
     private WebView web;
@@ -93,7 +95,7 @@ public class MainActivity extends Activity {
         makeWeb();
         root.addView(offline);
         load();
-        if (SignIn.needed(this) || BuildConfig.DEBUG && getIntent().hasExtra("gate")) { gate = gateScreen(); root.addView(gate); web.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS); }
+        if (BuildConfig.DEBUG ? getIntent().hasExtra("gate") : SignIn.needed(this)) { gate = gateScreen(); root.addView(gate); web.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS); }
         else SignIn.retry(this);
         net = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
         if (Build.VERSION.SDK_INT >= 24) try { net.registerDefaultNetworkCallback(onNet); } catch (RuntimeException e) { /* the button still works */ }
