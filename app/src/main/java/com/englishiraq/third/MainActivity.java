@@ -224,7 +224,14 @@ public class MainActivity extends Activity {
         return s;
     }
 
+    @SuppressWarnings("deprecation")
+    @Override protected void onActivityResult(int q, int r, Intent d) {
+        super.onActivityResult(q, r, d);
+        if (q == SignIn.ASK) SignIn.answer(this, d);
+    }
+
     private void closeGate() {
+        if (gate == null) return;
         root.removeView(gate); gate = null;
         web.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
     }

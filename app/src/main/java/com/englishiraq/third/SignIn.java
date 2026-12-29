@@ -2,13 +2,13 @@ package com.englishiraq.third;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.CancellationSignal;
 import android.util.Log;
 
-import androidx.credentials.Credential;
 import androidx.credentials.CredentialManager;
 import androidx.credentials.CredentialManagerCallback;
 import androidx.credentials.GetCredentialRequest;
@@ -16,6 +16,10 @@ import androidx.credentials.GetCredentialResponse;
 import androidx.credentials.exceptions.GetCredentialCancellationException;
 import androidx.credentials.exceptions.GetCredentialException;
 
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.ApiException;
+import com.google.android.gms.common.api.CommonStatusCodes;
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 
@@ -48,35 +52,65 @@ final class SignIn {
     static void skip(Context c) { box(c).edit().putBoolean("in", true).apply(); }
 
     static void start(Activity a, Done done) {
-        Context app = a.getApplicationContext();
         if (!on()) { done.result(NO_GOOGLE); return; }
         GetCredentialRequest q = new GetCredentialRequest.Builder()
                 .addCredentialOption(new GetSignInWithGoogleOption.Builder(BuildConfig.FB_WEB_CLIENT).build()).build();
         CredentialManager.create(a).getCredentialAsync(a, q, new CancellationSignal(), Runnable::run,
                 new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
                     @Override public void onResult(GetCredentialResponse r) {
-                        new Thread(() -> {
-                            int out;
-                            try {
-                                Credential c = r.getCredential();
-                                String token = GoogleIdTokenCredential.createFrom(c.getData()).getIdToken();
-                                JSONObject u = post(app, "https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=" + BuildConfig.FB_API_KEY, "POST", null,
-                                        new JSONObject().put("postBody", "id_token=" + URLEncoder.encode(token, "UTF-8") + "&providerId=google.com")
-                                                .put("requestUri", "http://localhost").put("returnSecureToken", true));
-                                /* signed in: the book opens now; the record is written here, or at a later opening if this fails */
-                                box(app).edit().putBoolean("in", true).putString("later", u.getString("refreshToken")).apply();
-                                out = IN;
-                                try { record(app, u.getString("localId"), u.getString("idToken")); } catch (Exception e) { Log.w("English3SignIn", "record: " + e); /* tried again by retry() */ }
-                            } catch (IOException e) { out = NO_NET; } catch (Exception e) { Log.w("English3SignIn", e.toString()); out = NO_GOOGLE; }
-                            int o = out;
-                            a.runOnUiThread(() -> done.result(o));
-                        }).start();
+                        String t = null;
+                        try { t = GoogleIdTokenCredential.createFrom(r.getCredential().getData()).getIdToken(); } catch (RuntimeException e) { Log.w("English3SignIn", e.toString()); }
+                        if (t == null) a.runOnUiThread(() -> done.result(NO_GOOGLE)); else enter(a, t, done);
                     }
                     @Override public void onError(GetCredentialException e) {
                         Log.w("English3SignIn", e.getType() + " " + e.getMessage());
-                        a.runOnUiThread(() -> done.result(e instanceof GetCredentialCancellationException ? CANCELLED : NO_GOOGLE));
+                        a.runOnUiThread(() -> { if (e instanceof GetCredentialCancellationException) done.result(CANCELLED); else older(a, done); });
                     }
                 });
+    }
+
+    /* the older account screen: for phones whose Google services are old, and it offers to add an account when there is none */
+    static final int ASK = 77;
+    private static Done waiting;
+    @SuppressWarnings("deprecation")
+    private static void older(Activity a, Done done) {
+        try {
+            GoogleSignInOptions o = new GoogleSignInOptions.Builder().requestEmail().requestIdToken(BuildConfig.FB_WEB_CLIENT).build();
+            waiting = done;
+            a.startActivityForResult(GoogleSignIn.getClient(a, o).getSignInIntent(), ASK);
+        } catch (RuntimeException e) { Log.w("English3SignIn", "older: " + e); waiting = null; done.result(NO_GOOGLE); }
+    }
+
+    @SuppressWarnings("deprecation")
+    static void answer(Activity a, Intent data) {
+        Done d = waiting; waiting = null;
+        if (d == null) return;
+        try {
+            String t = GoogleSignIn.getSignedInAccountFromIntent(data).getResult(ApiException.class).getIdToken();
+            if (t == null) d.result(NO_GOOGLE); else enter(a, t, d);
+        } catch (ApiException e) {
+            Log.w("English3SignIn", "older: " + e);
+            int c = e.getStatusCode();
+            d.result(c == CommonStatusCodes.NETWORK_ERROR ? NO_NET : NO_GOOGLE);
+        }
+    }
+
+    private static void enter(Activity a, String token, Done done) {
+        Context app = a.getApplicationContext();
+        new Thread(() -> {
+            int out;
+            try {
+                JSONObject u = post(app, "https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=" + BuildConfig.FB_API_KEY, "POST", null,
+                        new JSONObject().put("postBody", "id_token=" + URLEncoder.encode(token, "UTF-8") + "&providerId=google.com")
+                                .put("requestUri", "http://localhost").put("returnSecureToken", true));
+                /* signed in: the book opens now; the record is written here, or at a later opening if this fails */
+                box(app).edit().putBoolean("in", true).putString("later", u.getString("refreshToken")).apply();
+                out = IN;
+                try { record(app, u.getString("localId"), u.getString("idToken")); } catch (Exception e) { Log.w("English3SignIn", "record: " + e); }
+            } catch (IOException e) { out = NO_NET; } catch (Exception e) { Log.w("English3SignIn", e.toString()); out = NO_GOOGLE; }
+            int o = out;
+            a.runOnUiThread(() -> done.result(o));
+        }).start();
     }
 
     /* a record that could not be written at sign-in */
