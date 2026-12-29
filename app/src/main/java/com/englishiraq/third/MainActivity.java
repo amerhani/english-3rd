@@ -103,12 +103,12 @@ public class MainActivity extends Activity {
         checkWebView();
     }
 
-    /* the book's page needs a web view from 2022 or later (105); phones that never updated it get one hint per opening */
+    /* the book's page needs a web view of version 79 or later; phones that never updated it get one hint per opening */
     private void checkWebView() {
         if (BuildConfig.DEBUG && !getIntent().hasExtra("gate")) return;
         try {
             android.content.pm.PackageInfo p = WebViewCompat.getCurrentWebViewPackage(this);
-            if (p == null || Integer.parseInt(p.versionName.split("\\.")[0]) >= 105) return;
+            if (p == null || Integer.parseInt(p.versionName.split("\\.")[0]) >= 79) return;
             Uri store = Uri.parse("https://play.google.com/store/apps/details?id=" + p.packageName);
             new AlertDialog.Builder(this).setMessage(R.string.old_web)
                     .setPositiveButton(R.string.update, (d, w) -> open(store)).setNegativeButton(R.string.later, null).show();
