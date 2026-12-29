@@ -47,7 +47,7 @@ try{
   // the sign-in screen (no Google account on an emulator, so only the screen and its way out are checked)
   net(true);adb('install','-r',DBG);sh(`am start -W -n ${PKG}/.MainActivity --es url ${URL0} --es gate 1`);await zz(6000);hint();await zz(1500);shot('a-sign-in');
   
-  ok(tap('المتابعة بحساب Google'),'sign-in screen shows');await zz(7000);say('on top: '+(sh('dumpsys activity activities').match(/ResumedActivity.*/)||[''])[0]);say(adb('logcat','-b','crash','-d').slice(0,3000));shot('b-sign-in-no-account');ok(tap('كمّل بدون حساب'),'way out offered when no account can be used');await zz(2500);shot('c-after');net(false);adb('uninstall',PKG);
+  ok(tap('المتابعة بحساب Google'),'sign-in screen shows');await zz(7000);say('on top: '+(sh('dumpsys activity activities').match(/ResumedActivity.*/)||[''])[0]);say(adb('logcat','-b','crash','-d').slice(0,3000));say(adb('logcat','-d','-v','brief').split('\n').filter(l=>/Killing|has died|am_kill|am_crash|Force stopping|Force finishing/.test(l)).slice(-15).join('\n'));shot('b-sign-in-no-account');ok(tap('كمّل بدون حساب'),'way out offered when no account can be used');await zz(2500);shot('c-after');net(false);adb('uninstall',PKG);
   if(!process.env.ONLY_GATE){
   // the release build with the real public address
   adb('install','-r',REL);sh(`am start -W -n ${PKG}/.MainActivity`);await zz(6000);hint();await zz(1500);shot('7-release-no-internet');
