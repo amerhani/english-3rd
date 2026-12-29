@@ -54,7 +54,9 @@ try{
   ok(tap('المتابعة بحساب Google'),'sign-in screen shows');await zz(7000);say('on top: '+(sh('dumpsys activity activities').match(/ResumedActivity.*/)||[''])[0]);say(adb('logcat','-b','crash','-d').slice(0,3000));say(adb('logcat','-d','-v','brief').split('\n').filter(l=>/Killing|has died|am_kill|am_crash|Force stopping|Force finishing/.test(l)).slice(-15).join('\n'));shot('b-sign-in-no-account');ok(tap('كمّل بدون حساب'),'way out offered when no account can be used');await zz(2500);shot('c-after');net(false);adb('uninstall',PKG);
   if(!process.env.ONLY_GATE){
   // the release build with the real public address
-  adb('install','-r',REL);sh(`am start -W -n ${PKG}/.MainActivity`);await zz(6000);hint();await zz(1500);shot('7-release-no-internet');
+  adb('install','-r',REL);sh(`am start -W -n ${PKG}/.MainActivity`);await zz(6000);hint();await zz(1500);shot('7a-release-sign-in');ok(tap('المتابعة بحساب Google'),'release: sign-in screen comes first');await zz(8000);
+  say('sign-in answer: '+adb('logcat','-d','-v','brief').split('\n').filter(l=>/English3SignIn/.test(l)).join(' | '));shot('7b-release-after-tap');sh('input keyevent 4');await zz(1500);sh(`am start -W -n ${PKG}/.MainActivity`);await zz(2000);
+  ok(tap('كمّل بدون حساب'),'release: way out when no account can be used');await zz(1500);shot('7-release-no-internet');
   ok(ui().includes('جرب مرة ثانية'),'first opening without internet: clear message');
   net(true);await zz(45000);shot('8-release-live');ok(!ui().includes('جرب مرة ثانية'),'internet back: the live book opens by itself');
   sh('settings put system accelerometer_rotation 0');sh('settings put system user_rotation 1');await zz(4000);shot('9-release-landscape');sh('settings put system user_rotation 0');}

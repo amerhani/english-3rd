@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.CancellationSignal;
+import android.util.Log;
 
 import androidx.credentials.Credential;
 import androidx.credentials.CredentialManager;
@@ -65,13 +66,14 @@ final class SignIn {
                                 /* signed in: the book opens now; the record is written here, or at a later opening if this fails */
                                 box(app).edit().putBoolean("in", true).putString("later", u.getString("refreshToken")).apply();
                                 out = IN;
-                                try { record(app, u.getString("localId"), u.getString("idToken")); } catch (Exception e) { /* tried again by retry() */ }
-                            } catch (IOException e) { out = NO_NET; } catch (Exception e) { out = NO_GOOGLE; }
+                                try { record(app, u.getString("localId"), u.getString("idToken")); } catch (Exception e) { Log.w("English3SignIn", "record: " + e); /* tried again by retry() */ }
+                            } catch (IOException e) { out = NO_NET; } catch (Exception e) { Log.w("English3SignIn", e.toString()); out = NO_GOOGLE; }
                             int o = out;
                             a.runOnUiThread(() -> done.result(o));
                         }).start();
                     }
                     @Override public void onError(GetCredentialException e) {
+                        Log.w("English3SignIn", e.getType() + " " + e.getMessage());
                         a.runOnUiThread(() -> done.result(e instanceof GetCredentialCancellationException ? CANCELLED : NO_GOOGLE));
                     }
                 });
