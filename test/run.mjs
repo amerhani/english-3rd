@@ -35,8 +35,8 @@ try{
   const en=await js('__t.enter("u1l2")');if(en)say('enter: '+en);ok(await until('document.getElementById("app").dataset.v==="home"',20),'offline: a lesson opens');await zz(1500);shot('4-offline-lesson');await js('__t.open(2,0)');await zz(2500);shot('4b-build');await js('__t.open(3,0)');await zz(2500);shot('4c-quiz');
   await js('__t.open(1,0)');ok(await until('__t.film.currentTime>1',40),'offline: the film plays without a tap');shot('5-offline-film');
   await js('__t.open(0,0)');ok(await until('__t.au.currentTime>.1',15),'offline: the word is spoken');
-  sh('input keyevent 4');await zz(1500);ok(await js('document.getElementById("app").dataset.v')==='home','Back: from the step to the lesson');
-  sh('input keyevent 4');await zz(1500);ok(await js('document.getElementById("app").dataset.v')==='menu','Back: from the lesson to the list');
+  sh('input keyevent 4');ok(await until('document.getElementById("app").dataset.v==="home"',8),'Back: from the step to the lesson');
+  sh('input keyevent 4');ok(await until('document.getElementById("app").dataset.v==="menu"',8),'Back: from the lesson to the list');
   sh('input keyevent 4');await zz(1500);ok(!/ResumedActivity.*com\.englishiraq/.test(sh('dumpsys activity activities')),'Back on the list leaves the app');
   await start();await js('__t.enter("u1l2")');await until('document.getElementById("app").dataset.v==="home"',15);await js('__t.open(0,0)');sh('input keyevent 3');
   // an update is published while the app stays open in the background
