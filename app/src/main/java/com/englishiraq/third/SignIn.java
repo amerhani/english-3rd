@@ -7,6 +7,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.CancellationSignal;
+import android.util.Base64;
 import android.util.Log;
 
 import androidx.credentials.CredentialManager;
@@ -39,7 +40,7 @@ import java.util.TimeZone;
 
 /**
  * One sign-in with the Google account already on the phone, so that subscribers can be counted.
- * Stored: collection subscribers_english3, one record per account id, with platform and first date only. No name, no email.
+ * Stored: collection subscribers_english3, one record per account id: platform, first date and email (the sign-in screen says so).
  */
 final class SignIn {
     interface Done { void result(int r); }
@@ -49,7 +50,12 @@ final class SignIn {
     static boolean on() { return !BuildConfig.FB_API_KEY.isEmpty() && !BuildConfig.FB_WEB_CLIENT.isEmpty(); }
     private static SharedPreferences box(Context c) { return c.getSharedPreferences("sign", Context.MODE_PRIVATE); }
     static boolean needed(Context c) { return on() && !box(c).getBoolean("in", false); }
-    static void skip(Context c) { box(c).edit().putBoolean("in", true).apply(); }
+    static void skip(Context c) { box(c).edit().putBoolean("in", true).putLong("asked", System.currentTimeMillis()).apply(); }
+    /* phones that came in before emails were kept, or without an account: asked again, at most every three days; the book opens either way */
+    static boolean again(Context c) {
+        return on() && box(c).getBoolean("in", false) && !box(c).getBoolean("mail", false) && !box(c).contains("later")
+                && System.currentTimeMillis() - box(c).getLong("asked", 0) > 3 * 86400000L;
+    }
 
     static void start(Activity a, Done done) {
         if (!on()) { done.result(NO_GOOGLE); return; }
@@ -130,12 +136,17 @@ final class SignIn {
     private static void record(Context c, String uid, String token) throws Exception {
         SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US);
         f.setTimeZone(TimeZone.getTimeZone("UTC"));
-        JSONObject d = new JSONObject().put("fields", new JSONObject()
+        String email = new JSONObject(new String(Base64.decode(token.split("\\.")[1], Base64.URL_SAFE), "UTF-8")).getString("email");
+        String doc = "https://firestore.googleapis.com/v1/projects/" + BuildConfig.FB_PROJECT + "/databases/(default)/documents/subscribers_english3/" + uid;
+        JSONObject d = new JSONObject()
                 .put("platform", new JSONObject().put("stringValue", "android"))
-                .put("at", new JSONObject().put("timestampValue", f.format(new Date()))));
-        post(c, "https://firestore.googleapis.com/v1/projects/" + BuildConfig.FB_PROJECT
-                + "/databases/(default)/documents/subscribers_english3/" + uid, "PATCH", token, d);
-        box(c).edit().remove("later").apply();
+                .put("email", new JSONObject().put("stringValue", email));
+        /* a record that exists keeps its first date; a new one is refused without a date, and is written whole */
+        try { post(c, doc + "?updateMask.fieldPaths=platform&updateMask.fieldPaths=email", "PATCH", token, new JSONObject().put("fields", d)); }
+        catch (IllegalStateException e) {
+            post(c, doc, "PATCH", token, new JSONObject().put("fields", d.put("at", new JSONObject().put("timestampValue", f.format(new Date())))));
+        }
+        box(c).edit().remove("later").putBoolean("mail", true).apply();
     }
 
     private static JSONObject post(Context x, String url, String method, String token, JSONObject body) throws Exception {

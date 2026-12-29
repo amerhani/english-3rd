@@ -95,8 +95,9 @@ public class MainActivity extends Activity {
         makeWeb();
         root.addView(offline);
         load();
-        if (BuildConfig.DEBUG ? getIntent().hasExtra("gate") : SignIn.needed(this)) { gate = gateScreen(); root.addView(gate); web.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS); }
-        else SignIn.retry(this);
+        SignIn.retry(this);
+        boolean again = !BuildConfig.DEBUG && SignIn.again(this) && online();
+        if (again || (BuildConfig.DEBUG ? getIntent().hasExtra("gate") : SignIn.needed(this))) { gate = gateScreen(again); root.addView(gate); web.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS); }
         net = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
         if (Build.VERSION.SDK_INT >= 24) try { net.registerDefaultNetworkCallback(onNet); } catch (RuntimeException e) { /* the button still works */ }
         checkShell();
@@ -185,7 +186,14 @@ public class MainActivity extends Activity {
         return t;
     }
 
-    private View gateScreen() {
+    @SuppressWarnings("deprecation")
+    private boolean online() {
+        android.net.NetworkInfo n = ((ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE)).getActiveNetworkInfo();
+        return n != null && n.isConnected();
+    }
+
+    /* again: the student is already in, so the way out is there from the start */
+    private View gateScreen(boolean again) {
         float d = getResources().getDisplayMetrics().density;
         int p = Math.round(24 * d);
         LinearLayout l = new LinearLayout(this);
@@ -201,7 +209,8 @@ public class MainActivity extends Activity {
         go.setText(R.string.gate_go); go.setTextSize(18); go.setAllCaps(false); go.setTextColor(0xFF14213D); go.setPadding(p, 0, p, 0); go.setMinHeight(Math.round(56 * d));
         GradientDrawable bg = new GradientDrawable(); bg.setColor(Color.WHITE); bg.setCornerRadius(28 * d);
         go.setBackground(new RippleDrawable(ColorStateList.valueOf(0x3314213D), bg, null));
-        skip.setText(R.string.gate_skip); skip.setTextSize(16); skip.setAllCaps(false); skip.setTextColor(Color.WHITE); skip.setMinHeight(Math.round(48 * d)); skip.setVisibility(View.GONE);
+        skip.setText(R.string.gate_skip); skip.setTextSize(16); skip.setAllCaps(false); skip.setTextColor(Color.WHITE); skip.setMinHeight(Math.round(48 * d)); skip.setVisibility(again ? View.VISIBLE : View.GONE);
+        if (again) { msg.setText(R.string.gate_again); skip.setText(R.string.later); }
         go.setOnClickListener(v -> {
             go.setEnabled(false); go.setAlpha(.6f);
             SignIn.start(this, r -> {

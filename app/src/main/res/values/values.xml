@@ -9,8 +9,9 @@
   <string name="get_it">نزّلها</string>
   <string name="later">بعدين</string>
   <string name="gate_text">حتى تبدي، كمّل بحساب Google الموجود بموبايلك. مرة وحدة بس، وبعدها الكتاب يشتغل حتى بدون إنترنت.</string>
+  <string name="gate_again">كمّل بحساب Google حتى يعرف المدرّس إنك مشترك. دروسك المحفوظة تبقى.</string>
   <string name="gate_go">المتابعة بحساب Google</string>
-  <string name="gate_why">نستعمل الحساب بس حتى نحسب عدد المشتركين.</string>
+  <string name="gate_why">المدرّس صاحب الكتاب يشوف إيميلك ووقت تسجيلك، حتى يعرف المشتركين.</string>
   <string name="gate_net">ما كمل التسجيل. تأكد من الإنترنت وجرب مرة ثانية.</string>
   <string name="gate_none">ما كدرنا نستعمل حساب Google بهذا الموبايل. جرب مرة ثانية، أو كمّل بدون حساب.</string>
   <string name="gate_skip">كمّل بدون حساب</string>
