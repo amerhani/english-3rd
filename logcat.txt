@@ -1,0 +1,200 @@
+I/ActivityManager(  521): Killing 5945:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a145i2 (adj 0): isolated not needed
+W/ActivityTaskManager(  521): Force removing ActivityRecord{1307f52 u0 com.englishiraq.third/.MainActivity t15 f}}: app died, no saved state
+W/InputManager-JNI(  521): Input channel object '84764a2 com.englishiraq.third/com.englishiraq.third.MainActivity (client)' was disposed without first being removed with the input manager!
+D/ConnectivityService(  521): releasing NetworkRequest [ REQUEST id=142, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: com.englishiraq.third] ] (release request)
+D/ConnectivityService(  521): releasing NetworkRequest [ REQUEST id=145, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: com.englishiraq.third] ] (release request)
+V/ActivityManager(  521): Got obituary of 5914:com.englishiraq.third
+I/ActivityManager(  521): Force stopping com.englishiraq.third appid=10145 user=0: pkg removed
+V/StorageManagerService(  521): Package com.englishiraq.third does not have legacy storage
+D/CompanionDeviceManagerService(  521): onPackageRemoved(packageName = com.englishiraq.third, uid = 10145)
+I/GsaVoiceInteractionSrv( 1483): O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.englishiraq.third flg=0x4000010 (has extras) }
+I/MediaProvider( 1439): Invalidating LocalCallingIdentity cache for package com.englishiraq.third. Reason: package android.intent.action.PACKAGE_REMOVED
+I/RollbackManager(  521): broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=com.englishiraq.third
+D/Launcher.Model( 1048): package removed received com.englishiraq.third
+D/PackageUpdatedTask( 1048): Removing app iconcom.englishiraq.third
+W/WifiService(  521): Couldn't get PackageInfo for package:com.englishiraq.third
+D/WifiService(  521): Remove settings for package:com.englishiraq.third
+I/GameManagerService(  521): Disabling downscale for com.englishiraq.third
+I/Telecom (  521): CarModeTracker: Package com.englishiraq.third is not tracked.: SSH.oR@AMI
+W/WifiService(  521): Couldn't get PackageInfo for package:com.englishiraq.third
+D/WifiService(  521): Remove settings for package:com.englishiraq.third
+I/ConditionProviders(  521): Disallowing condition provider com.englishiraq.third (userSet: true)
+I/Icing   ( 1157): doRemovePackageData com.englishiraq.third
+W/SQLiteLog( 1157): (28) double-quoted string literal: "com.englishiraq.third"
+V/BackupManagerService(  521): [UserID:0] restoreAtInstall pkg=com.englishiraq.third token=3 restoreSet=0
+I/ActivityTaskManager(  521): START u0 {flg=0x10000000 cmp=com.englishiraq.third/.MainActivity (has extras)} from uid 2000
+D/WifiConfigManager(  521): Remove all networks for app ApplicationInfo{fa0111a com.englishiraq.third}
+D/StartingSurfaceDrawer(  771): addSplashScreen com.englishiraq.third theme=7f0c0000 task=16 suggestType=3
+E/AppHibernationService(  521): Package com.englishiraq.third is not installed for user 0
+E/AppHibernationService(  521): Package com.englishiraq.third is not installed for any user
+I/MediaProvider( 1439): Invalidating LocalCallingIdentity cache for package com.englishiraq.third. Reason: package android.intent.action.PACKAGE_ADDED
+I/GsaVoiceInteractionSrv( 1483): O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) }
+D/MediaPlayerList(  757): Name of package changed: com.englishiraq.third
+I/PasspointManager(  521): No app ops listener found for com.englishiraq.third
+D/WifiConfigManager(  521): Remove all networks for app ApplicationInfo{d69869c com.englishiraq.third}
+I/PasspointManager(  521): No app ops listener found for com.englishiraq.third
+D/ImsResolver(  962): maybeAddedImsService, packageName: com.englishiraq.third
+I/ActivityManager(  521): Start proc 6181:com.englishiraq.third/u0a146 for pre-top-activity {com.englishiraq.third/com.englishiraq.third.MainActivity}
+D/MediaPlayerList(  757): Name of package changed: com.englishiraq.third
+D/ImsResolver(  962): maybeAddedImsService, packageName: com.englishiraq.third
+V/GraphicsEnvironment( 6181): ANGLE Developer option for 'com.englishiraq.third' set to: 'default'
+W/GCM     ( 1034): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+W/GCM     ( 1034): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+D/CompanionDeviceManagerService(  521): onPackageModified(packageName = com.englishiraq.third)
+I/Fitness ( 1034): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.englishiraq.third flg=0x5000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+I/cr_VariationsUtils( 6181): Failed reading seed file "/data/user/0/com.englishiraq.third/app_webview/variations_seed_new"
+I/cr_VariationsUtils( 6181): Failed reading seed file "/data/user/0/com.englishiraq.third/app_webview/variations_seed"
+I/ActivityManager(  521): Start proc 6220:com.google.android.webview:webview_service/u0a108 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+I/ActivityManager(  521): Start proc 6237:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {com.englishiraq.third/org.chromium.content.app.SandboxedProcessService0:0}
+D/ConnectivityService(  521): requestNetwork for uid/pid:10146/6181 activeRequest: null callbackRequest: 147 [NetworkRequest [ REQUEST id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10146 RequestorUid: 10146 RequestorPkg: com.englishiraq.third] ]] callback flags: 0 priority: 2147483647
+D/WifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10146 RequestorUid: 10146 RequestorPkg: com.englishiraq.third] ]
+D/UntrustedWifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10146 RequestorUid: 10146 RequestorPkg: com.englishiraq.third] ]
+D/OemPaidWifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10146 RequestorUid: 10146 RequestorPkg: com.englishiraq.third] ]
+D/ConnectivityService(  521): requestNetwork for uid/pid:10146/6181 activeRequest: null callbackRequest: 150 [NetworkRequest [ REQUEST id=151, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10146 RequestorUid: 10146 RequestorPkg: com.englishiraq.third] ]] callback flags: 0 priority: 2147483647
+D/WifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=151, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10146 RequestorUid: 10146 RequestorPkg: com.englishiraq.third] ]
+D/UntrustedWifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=151, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10146 RequestorUid: 10146 RequestorPkg: com.englishiraq.third] ]
+D/OemPaidWifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=151, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10146 RequestorUid: 10146 RequestorPkg: com.englishiraq.third] ]
+I/ActivityTaskManager(  521): Displayed com.englishiraq.third/.MainActivity: +2s512ms
+W/InputManager-JNI(  521): Input channel object '393db04 Splash Screen com.englishiraq.third (client)' was disposed without first being removed with the input manager!
+I/chromium( 6181): [INFO:CONSOLE(159)] "English for Iraq, simple design. Designed by Amer Hani.", source: http://localhost:8097/app/ (159)
+I/AndroidRuntime( 6541): VM exiting with result code 0, cleanup skipped.
+D/AndroidRuntime( 6644): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 6644): Using default boot image
+I/AndroidRuntime( 6644): Leaving lock profiling enabled
+D/AndroidRuntime( 6644): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6644): Shutting down VM
+D/AndroidRuntime( 6682): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 6682): Using default boot image
+I/AndroidRuntime( 6682): Leaving lock profiling enabled
+D/AndroidRuntime( 6682): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6682): Shutting down VM
+W/BroadcastQueue(  521): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+W/BroadcastQueue(  521): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+W/BroadcastQueue(  521): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+I/ActivityManager(  521): Start proc 6738:com.android.chrome/u0a117 for broadcast {com.android.chrome/org.chromium.chrome.browser.browserservices.ClientAppBroadcastReceiver}
+W/GooglePlayServicesUtil( 6181): Google Play services out of date for com.englishiraq.third.  Requires 230815045 but found 225014047
+I/ActivityTaskManager(  521): START u0 {act=com.google.android.gms.auth.GOOGLE_SIGN_IN pkg=com.englishiraq.third cmp=com.englishiraq.third/com.google.android.gms.auth.api.signin.internal.SignInHubActivity (has extras)} from uid 10146
+W/BroadcastQueue(  521): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+W/BroadcastQueue(  521): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+W/BroadcastQueue(  521): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+W/BroadcastQueue(  521): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+W/BroadcastQueue(  521): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+I/MediaProvider( 1439): Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:com.englishiraq.third flg=0x5000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+D/MediaProvider( 1439): Deleted 0 Android/media items belonging to com.englishiraq.third on /data/user/0/com.google.android.providers.media.module/databases/external.db
+I/MediaProvider( 1439): End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:com.englishiraq.third flg=0x5000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+I/Fitness ( 1034): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.englishiraq.third flg=0x5000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+I/ActivityManager(  521): Start proc 7294:com.google.android.webview:webview_service/u0a108 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+I/ActivityManager(  521): Start proc 7317:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.google.android.gms/org.chromium.content.app.SandboxedProcessService0:0}
+W/InputManager-JNI(  521): Input channel object '6f5abf7 com.englishiraq.third/com.google.android.gms.auth.api.signin.internal.SignInHubActivity (client)' was disposed without first being removed with the input manager!
+D/AndroidRuntime( 7427): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 7427): Using default boot image
+I/AndroidRuntime( 7427): Leaving lock profiling enabled
+D/AndroidRuntime( 7427): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 7427): Shutting down VM
+I/ActivityManager(  521): Force stopping com.englishiraq.third appid=10146 user=-1: deletePackageX
+I/ActivityManager(  521): Killing 6181:com.englishiraq.third/u0a146 (adj 0): stop com.englishiraq.third due to deletePackageX
+I/ActivityManager(  521): Killing 6237:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a146i3 (adj 0): isolated not needed
+W/ActivityTaskManager(  521): Force removing ActivityRecord{79644b u0 com.englishiraq.third/.MainActivity t16 f}}: app died, no saved state
+W/InputManager-JNI(  521): Input channel object '3dbc6f com.englishiraq.third/com.englishiraq.third.MainActivity (client)' was disposed without first being removed with the input manager!
+E/ConnectivityService(  521): RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=149, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED Uid: 10146 RequestorUid: 10146 RequestorPkg: com.englishiraq.third] ]
+E/cr_CronetUrlRequestContext( 1789): 	at org.chromium.net.impl.ab.run(SourceFile:1)
+E/cr_CronetUrlRequestContext( 1789): 	at org.chromium.net.impl.ab.run(SourceFile:1)
+V/ActivityManager(  521): Got obituary of 6181:com.englishiraq.third
+D/ConnectivityService(  521): releasing NetworkRequest [ REQUEST id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10146 RequestorUid: 10146 RequestorPkg: com.englishiraq.third] ] (release request)
+D/ConnectivityService(  521): releasing NetworkRequest [ REQUEST id=151, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10146 RequestorUid: 10146 RequestorPkg: com.englishiraq.third] ] (release request)
+I/ActivityManager(  521): Force stopping com.englishiraq.third appid=10146 user=0: pkg removed
+I/MediaProvider( 1439): Invalidating LocalCallingIdentity cache for package com.englishiraq.third. Reason: package android.intent.action.PACKAGE_REMOVED
+I/GsaVoiceInteractionSrv( 1483): O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.englishiraq.third flg=0x4000010 (has extras) }
+W/BroadcastQueue(  521): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+W/BroadcastQueue(  521): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+W/BroadcastQueue(  521): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+I/RollbackManager(  521): broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=com.englishiraq.third
+V/StorageManagerService(  521): Package com.englishiraq.third does not have legacy storage
+D/CompanionDeviceManagerService(  521): onPackageRemoved(packageName = com.englishiraq.third, uid = 10146)
+D/Launcher.Model( 1048): package removed received com.englishiraq.third
+D/PackageUpdatedTask( 1048): Removing app iconcom.englishiraq.third
+W/WifiService(  521): Couldn't get PackageInfo for package:com.englishiraq.third
+D/WifiService(  521): Remove settings for package:com.englishiraq.third
+D/WifiConfigManager(  521): Remove all networks for app ApplicationInfo{bd1fbe3 com.englishiraq.third}
+I/GameManagerService(  521): Disabling downscale for com.englishiraq.third
+I/Telecom (  521): CarModeTracker: Package com.englishiraq.third is not tracked.: SSH.oR@ANU
+I/PasspointManager(  521): No app ops listener found for com.englishiraq.third
+E/WorkSourceUtil( 7067): Could not find package: com.englishiraq.third
+W/WifiService(  521): Couldn't get PackageInfo for package:com.englishiraq.third
+D/WifiService(  521): Remove settings for package:com.englishiraq.third
+D/WifiConfigManager(  521): Remove all networks for app ApplicationInfo{49eec0f com.englishiraq.third}
+I/PasspointManager(  521): No app ops listener found for com.englishiraq.third
+I/Icing   ( 7067): doRemovePackageData com.englishiraq.third
+W/SQLiteLog( 7067): (28) double-quoted string literal: "com.englishiraq.third"
+I/ConditionProviders(  521): Disallowing condition provider com.englishiraq.third (userSet: true)
+V/BackupManagerService(  521): [UserID:0] restoreAtInstall pkg=com.englishiraq.third token=4 restoreSet=0
+I/MediaProvider( 1439): Invalidating LocalCallingIdentity cache for package com.englishiraq.third. Reason: package android.intent.action.PACKAGE_ADDED
+D/MediaPlayerList(  757): Name of package changed: com.englishiraq.third
+I/GsaVoiceInteractionSrv( 1483): O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) }
+I/ActivityTaskManager(  521): START u0 {flg=0x10000000 cmp=com.englishiraq.third/.MainActivity} from uid 2000
+D/MediaPlayerList(  757): Name of package changed: com.englishiraq.third
+D/CompanionDeviceManagerService(  521): onPackageModified(packageName = com.englishiraq.third)
+D/StartingSurfaceDrawer(  771): addSplashScreen com.englishiraq.third theme=7f0c0000 task=17 suggestType=3
+I/ActivityManager(  521): Start proc 7626:com.englishiraq.third/u0a147 for pre-top-activity {com.englishiraq.third/com.englishiraq.third.MainActivity}
+W/GCM     ( 7054): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+W/GCM     ( 7054): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+V/GraphicsEnvironment( 7626): ANGLE Developer option for 'com.englishiraq.third' set to: 'default'
+I/Fitness ( 7054): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.englishiraq.third flg=0x5000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+I/cr_VariationsUtils( 7626): Failed reading seed file "/data/user/0/com.englishiraq.third/app_webview/variations_seed_new"
+I/cr_VariationsUtils( 7626): Failed reading seed file "/data/user/0/com.englishiraq.third/app_webview/variations_seed"
+I/ActivityManager(  521): Start proc 7671:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i5 for  {com.englishiraq.third/org.chromium.content.app.SandboxedProcessService0:0}
+D/ImsResolver(  962): maybeAddedImsService, packageName: com.englishiraq.third
+W/chromium( 7626): [WARNING:dns_config_service_android.cc(153)] Failed to read DnsConfig.
+D/ImsResolver(  962): maybeAddedImsService, packageName: com.englishiraq.third
+D/ConnectivityService(  521): requestNetwork for uid/pid:10147/7626 activeRequest: null callbackRequest: 171 [NetworkRequest [ REQUEST id=172, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10147 RequestorUid: 10147 RequestorPkg: com.englishiraq.third] ]] callback flags: 0 priority: 2147483647
+D/WifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=172, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10147 RequestorUid: 10147 RequestorPkg: com.englishiraq.third] ]
+D/UntrustedWifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=172, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10147 RequestorUid: 10147 RequestorPkg: com.englishiraq.third] ]
+D/OemPaidWifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=172, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10147 RequestorUid: 10147 RequestorPkg: com.englishiraq.third] ]
+I/MediaProvider( 1439): Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:com.englishiraq.third flg=0x5000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+D/MediaProvider( 1439): Deleted 0 Android/media items belonging to com.englishiraq.third on /data/user/0/com.google.android.providers.media.module/databases/external.db
+I/MediaProvider( 1439): End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:com.englishiraq.third flg=0x5000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+D/ConnectivityService(  521): requestNetwork for uid/pid:10147/7626 activeRequest: null callbackRequest: 174 [NetworkRequest [ REQUEST id=175, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10147 RequestorUid: 10147 RequestorPkg: com.englishiraq.third] ]] callback flags: 0 priority: 2147483647
+D/WifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=175, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10147 RequestorUid: 10147 RequestorPkg: com.englishiraq.third] ]
+D/UntrustedWifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=175, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10147 RequestorUid: 10147 RequestorPkg: com.englishiraq.third] ]
+D/OemPaidWifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=175, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10147 RequestorUid: 10147 RequestorPkg: com.englishiraq.third] ]
+W/BroadcastQueue(  521): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+W/BroadcastQueue(  521): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+W/BroadcastQueue(  521): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+W/BroadcastQueue(  521): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+W/BroadcastQueue(  521): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+I/Fitness ( 7054): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.englishiraq.third flg=0x5000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+W/InputManager-JNI(  521): Input channel object '16cea13 Splash Screen com.englishiraq.third (client)' was disposed without first being removed with the input manager!
+I/ActivityTaskManager(  521): Displayed com.englishiraq.third/.MainActivity: +2s82ms
+D/AndroidRuntime( 7794): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 7794): Using default boot image
+I/AndroidRuntime( 7794): Leaving lock profiling enabled
+D/AndroidRuntime( 7794): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 7794): Shutting down VM
+D/AndroidRuntime( 8000): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8000): Using default boot image
+I/AndroidRuntime( 8000): Leaving lock profiling enabled
+D/AndroidRuntime( 8000): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8000): Shutting down VM
+W/GooglePlayServicesUtil( 7626): Google Play services out of date for com.englishiraq.third.  Requires 230815045 but found 225014047
+I/ActivityTaskManager(  521): START u0 {act=com.google.android.gms.auth.GOOGLE_SIGN_IN pkg=com.englishiraq.third cmp=com.englishiraq.third/com.google.android.gms.auth.api.signin.internal.SignInHubActivity (has extras)} from uid 10147
+W/InputManager-JNI(  521): Input channel object 'f25c967 com.englishiraq.third/com.google.android.gms.auth.api.signin.internal.SignInHubActivity (client)' was disposed without first being removed with the input manager!
+D/AndroidRuntime( 8098): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8098): Using default boot image
+I/AndroidRuntime( 8098): Leaving lock profiling enabled
+D/AndroidRuntime( 8098): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8098): Shutting down VM
+D/AndroidRuntime( 8129): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8129): Using default boot image
+I/AndroidRuntime( 8129): Leaving lock profiling enabled
+D/AndroidRuntime( 8129): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8129): Shutting down VM
+I/chromium( 7626): [INFO:CONSOLE(159)] "English for Iraq, simple design. Designed by Amer Hani.", source: https://amerhani.github.io/english-3rd/app/ (159)
+D/AndroidRuntime( 8314): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8314): Using default boot image
+I/AndroidRuntime( 8314): Leaving lock profiling enabled
+D/AndroidRuntime( 8314): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8314): Shutting down VM
+I/WindowManager(  521): finishDrawing of orientation change: Window{bb6d76c u0 com.englishiraq.third/com.englishiraq.third.MainActivity} 79ms
+I/WindowManager(  521): Screen frozen for +280ms due to Window{bb6d76c u0 com.englishiraq.third/com.englishiraq.third.MainActivity}
+I/WindowManager(  521): finishDrawing of orientation change: Window{bb6d76c u0 com.englishiraq.third/com.englishiraq.third.MainActivity} 151ms
+I/WindowManager(  521): Screen frozen for +234ms due to Window{bb6d76c u0 com.englishiraq.third/com.englishiraq.third.MainActivity}

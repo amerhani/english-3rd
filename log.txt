@@ -1,0 +1,48 @@
+Android 12 WebView Current WebView package (name, version): (com.google.android.webview, 91.0.4472.114)
+UA Mozilla/5.0 (Linux; Android 12; sdk_gphone64_x86_64 Build/SE1A.220826.008) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/91.0.4472.114 Mobile Safari/537.36 English3App/5
+PASS the book sees an installed app
+PASS no "install" or "open in Chrome" row
+storage {"quota":3736869273,"usage":6350130,"usageDetails":{"caches":6348800,"serviceWorkerRegistrations":1330}}
+PASS Unit 1 downloads by itself
+PASS the page is kept for offline
+storage {"quota":3736869273,"usage":43442482,"usageDetails":{"caches":43441152,"serviceWorkerRegistrations":1330}}
+persisted false
+PASS no internet, app reopened: the unit is still here
+PASS offline: a lesson opens
+PASS offline: the film plays without a tap
+PASS offline: the word is spoken
+PASS Back: from the step to the lesson
+PASS Back: from the lesson to the list
+PASS Back on the list leaves the app
+PASS an open lesson is not interrupted
+PASS back on the list: the published change arrives
+PASS changed lesson file arrives
+lesson files fetched: ["/app/lessons/u1l2/img/icecream.webp"]
+PASS only the changed file was downloaded again
+PASS no internet after the update: the new version opens
+PASS sign-in screen shows
+on top: ResumedActivity: ActivityRecord{713b3d3 u0 com.google.android.gms/.auth.uiflows.addaccount.PreAddAccountActivity t16}
+
+I/ActivityManager(  521): Killing 3090:com.android.providers.calendar/u0a60 (adj 975): empty #17
+I/ActivityManager(  521): Killing 5000:com.google.android.partnersetup/u0a96 (adj 965): empty #17
+I/ActivityManager(  521): Killing 1642:com.google.process.gapps/u0a102 (adj 985): empty #17
+I/ActivityManager(  521): Killing 5566:com.google.android.apps.maps:server_recovery_process/u0a114 (adj 975): empty #17
+I/ActivityManager(  521): Process com.google.android.apps.maps:server_recovery_process (pid 6541) has died: cch+5 CEM 
+I/ActivityManager(  521): Killing 4590:com.google.android.setupwizard/u0a91 (adj 965): empty #17
+I/ActivityManager(  521): Killing 5613:com.google.android.apps.youtube.music/u0a109 (adj 965): empty #17
+I/ActivityManager(  521): Process com.android.carrierdefaultapp (pid 5883) has died: cch+75 CEM 
+I/ActivityManager(  521): Killing 6103:com.android.keychain/1000 (adj 975): empty #17
+I/ActivityManager(  521): Killing 6220:com.google.android.webview:webview_service/u0a108 (adj 975): empty #17
+I/ActivityManager(  521): Killing 6566:com.google.process.gapps/u0a102 (adj 975): empty #17
+I/ActivityManager(  521): Killing 6526:com.google.android.partnersetup/u0a96 (adj 955): empty #17
+I/ActivityManager(  521): Process com.google.android.gms.persistent (pid 1034) has died: fg  BTOP
+I/ActivityManager(  521): Process com.google.android.gms (pid 1157) has died: fg  BTOP
+I/ActivityManager(  521): Process com.google.android.gm (pid 4745) has died: cch+35 CEM 
+PASS way out offered when no account can be used
+PASS release: sign-in screen comes first
+on top: ResumedActivity: ActivityRecord{15114cd u0 com.google.android.gms/.auth.uiflows.addaccount.ErrorActivity t17}
+sign-in answer: W/English3SignIn( 6181): androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION getCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added | W/English3SignIn( 6181): older: com.google.android.gms.common.api.ApiException: 12501:  | W/English3SignIn( 7626): androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION getCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added
+PASS release: way out when no account can be used
+PASS first opening without internet: clear message
+PASS internet back: the live book opens by itself
+ALL PASSED
