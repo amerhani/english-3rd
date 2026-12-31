@@ -1,0 +1,200 @@
+W/BroadcastQueue( 1913): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+W/BroadcastQueue( 1913): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+W/BroadcastQueue( 1913): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+W/BroadcastQueue( 1913): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+W/BroadcastQueue( 1913): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+W/GCM     ( 2059): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+W/GCM     ( 2059): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+I/ChromeSync( 2425): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+I/ActivityTaskManager( 1913): START u0 {flg=0x10000000 cmp=com.englishiraq.third/.MainActivity (has extras)} from uid 2000
+I/ChromeSync( 2425): [Persistence,AffiliationManager] One of affiliation or grouping data for android://HULXf8IKqisIen67IJA6He9B5TrZ-mNLfSY4MmO8TsABVyGtnKHd74aYV9_jSqVTHlFxzFeN5vCaiNBfrqZaQw==@com.englishiraq.third/ was not found. Marking affiliation data as stale...
+I/ActivityManager( 1913): Start proc 7565:com.englishiraq.third/u0a147 for activity {com.englishiraq.third/com.englishiraq.third.MainActivity}
+I/chromium( 7565): [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+I/cr_BrowserStartup( 7565): Initializing chromium process, singleProcess=false
+E/chromium( 7565): [ERROR:filesystem_posix.cc(89)] stat /data/user/0/com.englishiraq.third/cache/WebView/Crashpad: No such file or directory (2)
+E/chromium( 7565): [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.englishiraq.third/cache/WebView/Crashpad: No such file or directory (2)
+I/ActivityManager( 1913): Start proc 7598:com.google.android.webview:webview_service/u0a130 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+I/ActivityManager( 1913): Start proc 7604:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0/u0i3 for  {com.englishiraq.third/org.chromium.content.app.SandboxedProcessService0}
+I/chromium( 7604): [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+I/ActivityTaskManager( 1913): Displayed com.englishiraq.third/.MainActivity: +1s379ms
+I/chatty  ( 7565): uid=10147(u0_a147) com.englishiraq.third identical 2 lines
+I/chromium( 7565): [INFO:CONSOLE(159)] "English for Iraq, simple design. Designed by Amer Hani.", source: http://localhost:8097/app/ (159)
+I/chatty  ( 7565): uid=10147(u0_a147) com.englishiraq.third identical 6 lines
+D/AndroidRuntime( 7717): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 7717): Using default boot image
+I/AndroidRuntime( 7717): Leaving lock profiling enabled
+D/AndroidRuntime( 7717): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 7717): Shutting down VM
+D/AndroidRuntime( 7786): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 7786): Using default boot image
+I/AndroidRuntime( 7786): Leaving lock profiling enabled
+D/AndroidRuntime( 7786): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 7786): Shutting down VM
+D/AndroidRuntime( 7813): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 7813): Using default boot image
+I/AndroidRuntime( 7813): Leaving lock profiling enabled
+D/AndroidRuntime( 7813): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 7813): Shutting down VM
+E/InputDispatcher( 1913): Window handle Window{9c8bf0f u0 com.englishiraq.third/com.englishiraq.third.MainActivity} has no registered input channel
+D/AndroidRuntime( 7834): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 7834): Using default boot image
+I/AndroidRuntime( 7834): Leaving lock profiling enabled
+D/AndroidRuntime( 7834): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 7834): Shutting down VM
+D/AndroidRuntime( 7849): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 7849): Using default boot image
+I/AndroidRuntime( 7849): Leaving lock profiling enabled
+D/AndroidRuntime( 7849): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 7849): Shutting down VM
+W/GooglePlayServicesUtil( 7565): Google Play services out of date for com.englishiraq.third.  Requires 230815045 but found 202414023
+I/ActivityTaskManager( 1913): START u0 {act=com.google.android.gms.auth.GOOGLE_SIGN_IN pkg=com.englishiraq.third cmp=com.englishiraq.third/com.google.android.gms.auth.api.signin.internal.SignInHubActivity (has extras)} from uid 10147
+I/chromium( 6238): [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+I/cr_BrowserStartup( 6238): Initializing chromium process, singleProcess=false
+E/chromium( 6238): [ERROR:filesystem_posix.cc(89)] stat /data/user/0/com.google.android.gms/cache/WebView/Crashpad: No such file or directory (2)
+E/chromium( 6238): [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.google.android.gms/cache/WebView/Crashpad: No such file or directory (2)
+I/ActivityManager( 1913): Start proc 7951:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0/u0i4 for  {com.google.android.gms/org.chromium.content.app.SandboxedProcessService0}
+I/chromium( 7951): [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+E/chromium( 6238): [ERROR:web_contents_delegate.cc(197)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
+E/chromium( 6238): [ERROR:web_contents_delegate.cc(197)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
+E/chromium( 6238): [ERROR:web_contents_delegate.cc(197)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
+E/chromium( 6238): [ERROR:web_contents_delegate.cc(197)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
+D/AndroidRuntime( 8053): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8053): Using default boot image
+I/AndroidRuntime( 8053): Leaving lock profiling enabled
+D/AndroidRuntime( 8053): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 8053): Shutting down VM
+I/chromium( 7565): [INFO:CONSOLE(159)] "English for Iraq, simple design. Designed by Amer Hani.", source: http://localhost:8097/app/ (159)
+I/ActivityManager( 1913): Killing 7951:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0/u0a117i4 (adj 0): isolated not needed
+D/AndroidRuntime( 8073): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8073): Using default boot image
+I/AndroidRuntime( 8073): Leaving lock profiling enabled
+D/AndroidRuntime( 8073): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8073): Shutting down VM
+D/AndroidRuntime( 8089): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8089): Using default boot image
+I/AndroidRuntime( 8089): Leaving lock profiling enabled
+D/AndroidRuntime( 8089): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 8089): Shutting down VM
+I/AndroidRuntime( 8089): NOTE: attach of thread 'Binder:8089_2' failed
+D/AndroidRuntime( 8110): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8110): Using default boot image
+I/AndroidRuntime( 8110): Leaving lock profiling enabled
+D/AndroidRuntime( 8110): Calling main entry com.android.commands.svc.Svc
+D/AndroidRuntime( 8110): Shutting down VM
+D/AndroidRuntime( 8122): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8122): Using default boot image
+I/AndroidRuntime( 8122): Leaving lock profiling enabled
+D/AndroidRuntime( 8122): Calling main entry com.android.commands.svc.Svc
+D/AndroidRuntime( 8122): Shutting down VM
+I/ActivityManager( 1913): Force stopping com.englishiraq.third appid=10147 user=-1: deletePackageX
+I/ActivityManager( 1913): Killing 7565:com.englishiraq.third/u0a147 (adj 0): stop com.englishiraq.third
+W/ActivityTaskManager( 1913): Force removing ActivityRecord{24a1b16 u0 com.englishiraq.third/.MainActivity t9 f}: app died, no saved state
+I/ActivityManager( 1913): Killing 7604:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0/u0a147i3 (adj 0): isolated not needed
+W/LaunchParamsPersister( 1913): Failed to delete /data/system_ce/0/launch_params/com.englishiraq.third_.MainActivity.xml
+I/ActivityManager( 1913): Force stopping com.englishiraq.third appid=10147 user=0: pkg removed
+W/BroadcastQueue( 1913): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+W/BroadcastQueue( 1913): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+W/BroadcastQueue( 1913): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+W/BroadcastQueue( 1913): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+I/GeofencerStateMachine( 2059): removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_ALL packageName=com.englishiraq.third]
+E/PackageManager( 1913): failed to find package com.englishiraq.third
+E/OverlayManager( 1913): Failed to change enabled overlays for com.englishiraq.third user 0
+I/MediaProvider( 7399): Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:com.englishiraq.third flg=0x5000010 cmp=com.android.providers.media/.MediaService (has extras) }
+I/MediaProvider( 7399): End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:com.englishiraq.third flg=0x5000010 cmp=com.android.providers.media/.MediaService (has extras) }
+I/Icing   ( 2425): doRemovePackageData com.englishiraq.third
+I/ConditionProviders( 1913): Disallowing condition provider com.englishiraq.third
+E/PasspointManager( 1913): No app ops listener found for com.englishiraq.third
+I/PackageManager.DexOptimizer( 1913): Running dexopt (dexoptNeeded=1) on: /data/app/com.englishiraq.third-Dskjw786OhjyAaxMgLnsrQ==/base.apk pkg=com.englishiraq.third isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/com.englishiraq.third-Dskjw786OhjyAaxMgLnsrQ==/oat classLoaderContext=PCL[]
+V/installd( 1781): DexInv: --- BEGIN '/data/app/com.englishiraq.third-Dskjw786OhjyAaxMgLnsrQ==/base.apk' ---
+I/dex2oat ( 8214): /apex/com.android.runtime/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/com.englishiraq.third-Dskjw786OhjyAaxMgLnsrQ== --class-loader-context=PCL[] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+V/installd( 1781): DexInv: --- END '/data/app/com.englishiraq.third-Dskjw786OhjyAaxMgLnsrQ==/base.apk' (success) ---
+W/BroadcastQueue( 1913): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+W/BroadcastQueue( 1913): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+W/BroadcastQueue( 1913): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+W/BroadcastQueue( 1913): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+W/BroadcastQueue( 1913): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+W/BroadcastQueue( 1913): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+W/BroadcastQueue( 1913): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+W/GCM     ( 2059): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+W/GCM     ( 2059): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+I/ChromeSync( 2425): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.englishiraq.third flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+I/ChromeSync( 2425): [Persistence,AffiliationManager] One of affiliation or grouping data for android://sl7m2V8G-jT_ahJJlcJLatPUKhugi7nBWr716-JwU6lkhMOnQRfIoJT_w2mtarA_LdTrvwD3eLNKqahJUm0rCg==@com.englishiraq.third/ was not found. Marking affiliation data as stale...
+I/ActivityTaskManager( 1913): START u0 {flg=0x10000000 cmp=com.englishiraq.third/.MainActivity} from uid 2000
+I/ActivityManager( 1913): Start proc 8228:com.englishiraq.third/u0a148 for activity {com.englishiraq.third/com.englishiraq.third.MainActivity}
+I/chromium( 8228): [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+I/cr_BrowserStartup( 8228): Initializing chromium process, singleProcess=false
+E/chromium( 8228): [ERROR:filesystem_posix.cc(89)] stat /data/user/0/com.englishiraq.third/cache/WebView/Crashpad: No such file or directory (2)
+E/chromium( 8228): [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.englishiraq.third/cache/WebView/Crashpad: No such file or directory (2)
+W/RenderThread( 8228): type=1400 audit(0.0:155): avc: denied { write } for name="property_service" dev="tmpfs" ino=6994 scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=com.englishiraq.third
+I/ActivityManager( 1913): Start proc 8258:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0/u0i5 for  {com.englishiraq.third/org.chromium.content.app.SandboxedProcessService0}
+I/chromium( 8258): [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+I/ActivityTaskManager( 1913): Displayed com.englishiraq.third/.MainActivity: +1s92ms
+I/chatty  ( 8228): uid=10148(com.englishiraq.third) Chrome_InProcGp identical 2 lines
+I/chatty  ( 8228): uid=10148(com.englishiraq.third) RenderThread identical 9 lines
+D/AndroidRuntime( 8322): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8322): Using default boot image
+I/AndroidRuntime( 8322): Leaving lock profiling enabled
+D/AndroidRuntime( 8322): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8322): Shutting down VM
+D/AndroidRuntime( 8341): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8341): Using default boot image
+I/AndroidRuntime( 8341): Leaving lock profiling enabled
+D/AndroidRuntime( 8341): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8341): Shutting down VM
+D/AndroidRuntime( 8358): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8358): Using default boot image
+I/AndroidRuntime( 8358): Leaving lock profiling enabled
+D/AndroidRuntime( 8358): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 8358): Shutting down VM
+E/InputDispatcher( 1913): Window handle Window{16c43b3 u0 com.englishiraq.third/com.englishiraq.third.MainActivity} has no registered input channel
+D/AndroidRuntime( 8379): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8379): Using default boot image
+I/AndroidRuntime( 8379): Leaving lock profiling enabled
+D/AndroidRuntime( 8379): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8379): Shutting down VM
+D/AndroidRuntime( 8396): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8396): Using default boot image
+I/AndroidRuntime( 8396): Leaving lock profiling enabled
+D/AndroidRuntime( 8396): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 8396): Shutting down VM
+W/GooglePlayServicesUtil( 8228): Google Play services out of date for com.englishiraq.third.  Requires 230815045 but found 202414023
+I/ActivityTaskManager( 1913): START u0 {act=com.google.android.gms.auth.GOOGLE_SIGN_IN pkg=com.englishiraq.third cmp=com.englishiraq.third/com.google.android.gms.auth.api.signin.internal.SignInHubActivity (has extras)} from uid 10148
+D/AndroidRuntime( 8449): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8449): Using default boot image
+I/AndroidRuntime( 8449): Leaving lock profiling enabled
+D/AndroidRuntime( 8449): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 8449): Shutting down VM
+D/AndroidRuntime( 8470): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8470): Using default boot image
+I/AndroidRuntime( 8470): Leaving lock profiling enabled
+D/AndroidRuntime( 8470): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8470): Shutting down VM
+D/AndroidRuntime( 8485): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8485): Using default boot image
+I/AndroidRuntime( 8485): Leaving lock profiling enabled
+D/AndroidRuntime( 8485): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 8485): Shutting down VM
+D/AndroidRuntime( 8505): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8505): Using default boot image
+I/AndroidRuntime( 8505): Leaving lock profiling enabled
+D/AndroidRuntime( 8505): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8505): Shutting down VM
+D/AndroidRuntime( 8522): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8522): Using default boot image
+I/AndroidRuntime( 8522): Leaving lock profiling enabled
+D/AndroidRuntime( 8522): Calling main entry com.android.commands.svc.Svc
+D/AndroidRuntime( 8522): Shutting down VM
+I/AndroidRuntime( 8522): NOTE: attach of thread 'Binder:8522_2' failed
+D/AndroidRuntime( 8536): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8536): Using default boot image
+I/AndroidRuntime( 8536): Leaving lock profiling enabled
+D/AndroidRuntime( 8536): Calling main entry com.android.commands.svc.Svc
+D/AndroidRuntime( 8536): Shutting down VM
+D/WifiConfigManager( 1913): Remove all networks for app ApplicationInfo{d2ab7da com.englishiraq.third}
+I/chromium( 8228): [INFO:CONSOLE(159)] "English for Iraq, simple design. Designed by Amer Hani.", source: https://amerhani.github.io/english-3rd/app/ (159)
+D/AndroidRuntime( 8633): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 8633): Using default boot image
+I/AndroidRuntime( 8633): Leaving lock profiling enabled
+D/AndroidRuntime( 8633): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8633): Shutting down VM
+I/WindowManager( 1913): Screen frozen for +308ms due to Window{74388e9 u0 com.englishiraq.third/com.englishiraq.third.MainActivity}

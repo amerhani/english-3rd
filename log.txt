@@ -1,0 +1,50 @@
+Android 10 WebView Current WebView package (name, version): (com.google.android.webview, 74.0.3729.185)
+UA Mozilla/5.0 (Linux; Android 10; Android SDK built for x86_64 Build/QSR1.211112.011) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/74.0.3729.185 Mobile Safari/537.36 English3App/5
+PASS the book sees an installed app
+PASS no "install" or "open in Chrome" row
+storage {"quota":416044373,"usage":43437106}
+PASS Unit 1 downloads by itself
+PASS the page is kept for offline
+storage {"quota":416044373,"usage":43437106}
+persisted false
+PASS no internet, app reopened: the unit is still here
+PASS offline: a lesson opens
+PASS offline: the film plays without a tap
+PASS offline: the word is spoken
+PASS Back: from the step to the lesson
+PASS Back: from the lesson to the list
+PASS Back on the list leaves the app
+PASS an open lesson is not interrupted
+PASS back on the list: the published change arrives
+PASS changed lesson file arrives
+lesson files fetched: ["/app/lessons/u1l2/img/icecream.webp"]
+PASS only the changed file was downloaded again
+PASS no internet after the update: the new version opens
+hint about the old web view: closed true
+PASS sign-in screen shows
+on top: ResumedActivity: ActivityRecord{ccea259 u0 com.google.android.gms/.auth.uiflows.minutemaid.MinuteMaidActivity t9}
+
+I/ActivityManager( 1913): Force stopping com.englishiraq.third appid=10146 user=0: from pid 7175
+I/ActivityManager( 1913): Killing 5242:com.englishiraq.third/u0a146 (adj 0): stop com.englishiraq.third
+I/ActivityManager( 1913): Killing 5287:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0/u0a146i1 (adj 0): isolated not needed
+I/ActivityManager( 1913): Killing 2706:android.process.acore/u0a54 (adj 985): empty #17
+I/ActivityManager( 1913): Force stopping com.englishiraq.third appid=10146 user=-1: deletePackageX
+I/ActivityManager( 1913): Killing 7200:com.englishiraq.third/u0a146 (adj 0): stop com.englishiraq.third
+I/ActivityManager( 1913): Killing 7232:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0/u0a146i2 (adj 0): isolated not needed
+I/ActivityManager( 1913): Force stopping com.englishiraq.third appid=10146 user=0: pkg removed
+I/ActivityManager( 1913): Killing 3908:com.android.providers.calendar/u0a61 (adj 985): empty #17
+I/ActivityManager( 1913): Killing 6120:com.google.android.setupwizard/u0a110 (adj 985): empty #17
+I/ActivityManager( 1913): Killing 6538:com.google.android.apps.maps/u0a137 (adj 985): empty #17
+I/ActivityManager( 1913): Killing 3263:com.android.mtp/u0a55 (adj 985): empty #17
+I/ActivityManager( 1913): Killing 6176:com.google.android.videos/u0a128 (adj 985): empty #17
+I/ActivityManager( 1913): Killing 5720:com.google.android.apps.photos/u0a142 (adj 985): empty #17
+I/ActivityManager( 1913): Killing 6255:com.google.android.youtube/u0a145 (adj 985): empty #17
+PASS way out offered when no account can be used
+hint about the old web view: closed true
+PASS release: sign-in screen comes first
+on top: ResumedActivity: ActivityRecord{5223e58 u0 com.google.android.gms/.auth.uiflows.addaccount.ErrorActivity t10}
+sign-in answer: W/English3SignIn( 7565): androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION getCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added | W/English3SignIn( 7565): older: com.google.android.gms.common.api.ApiException: 12501:  | W/English3SignIn( 8228): androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION getCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added
+PASS release: way out when no account can be used
+PASS first opening without internet: clear message
+PASS internet back: the live book opens by itself
+ALL PASSED
