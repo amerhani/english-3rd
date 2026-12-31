@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">English for Iraq 3</string>
-  <string name="first_net">أول مرة يحتاج إنترنت.\nشغّل الإنترنت وانقر «جرب مرة ثانية».</string>
-  <string name="retry">جرب مرة ثانية</string>
-  <string name="new_app">اكو نسخة جديدة من التطبيق. دروسك المحفوظة تبقى.</string>
-  <string name="old_web">جزء بموبايلك اسمه Android System WebView قديم، وممكن الصور والمقاطع ما تطلع زين. حدّثه من المتجر، مرة وحدة بس.</string>
-  <string name="update">حدّثه</string>
-  <string name="get_it">نزّلها</string>
-  <string name="later">بعدين</string>
-  <string name="gate_text">حتى تبدي، كمّل بحساب Google الموجود بموبايلك. مرة وحدة بس، وبعدها الكتاب يشتغل حتى بدون إنترنت.</string>
-  <string name="gate_again">كمّل بحساب Google حتى يعرف المدرّس إنك مشترك. دروسك المحفوظة تبقى.</string>
+  <string name="first_net">يحتاج التشغيل الأول إلى الإنترنت.\nشغّل الإنترنت ثم انقر «حاول مرة أخرى».</string>
+  <string name="retry">حاول مرة أخرى</string>
+  <string name="new_app">تتوفر نسخة جديدة من التطبيق. ستبقى دروسك المحفوظة كما هي.</string>
+  <string name="old_web">إصدار Android System WebView في هاتفك قديم، وقد لا تظهر الصور والمقاطع جيدًا. حدّثه من المتجر مرة واحدة فقط.</string>
+  <string name="update">تحديث</string>
+  <string name="get_it">تنزيل</string>
+  <string name="later">لاحقًا</string>
+  <string name="gate_text">للبدء، تابع بحساب Google الموجود في هاتفك. تفعل ذلك مرة واحدة فقط، ثم يعمل الكتاب حتى بدون إنترنت.</string>
+  <string name="gate_again">تابع بحساب Google ليعرف المدرّس أنك مشترك. ستبقى دروسك المحفوظة كما هي.</string>
   <string name="gate_go">المتابعة بحساب Google</string>
-  <string name="gate_why">المدرّس صاحب الكتاب يشوف إيميلك ووقت تسجيلك، حتى يعرف المشتركين.</string>
-  <string name="gate_net">ما كمل التسجيل. تأكد من الإنترنت وجرب مرة ثانية.</string>
-  <string name="gate_none">ما كدرنا نستعمل حساب Google بهذا الموبايل. جرب مرة ثانية، أو كمّل بدون حساب.</string>
-  <string name="gate_skip">كمّل بدون حساب</string>
+  <string name="gate_why">يرى المدرّس صاحب الكتاب بريدك الإلكتروني ووقت تسجيلك، ليعرف المشتركين.</string>
+  <string name="gate_net">لم يكتمل التسجيل. تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.</string>
+  <string name="gate_none">تعذّر استعمال حساب Google في هذا الهاتف. حاول مرة أخرى، أو تابع بدون حساب.</string>
+  <string name="gate_skip">المتابعة بدون حساب</string>
   <color name="navy">#14213d</color>
   <style name="App" parent="android:Theme.Material.Light.NoActionBar">
     <item name="android:windowBackground">@color/navy</item>

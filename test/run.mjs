@@ -21,7 +21,7 @@ const start=async()=>{sh(`am start -W -n ${PKG}/.MainActivity --es url ${URL0}`)
 const ALL='(()=>{const l=__t.CAT.units[0].lessons.flatMap(l=>l.files.map(f=>"lessons/"+l.id+"/"+f[0]));return l.every(f=>__t.have.has(f))})()';
 const ui=()=>{for(let i=0;i<4;i++)try{sh('rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml');return sh('cat /sdcard/u.xml');}catch(e){}say('screen could not be read');return '';};
 const tap=t=>{const m=new RegExp(`text="${t}"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`).exec(ui());if(m)sh(`input tap ${(+m[1]+ +m[3])/2} ${(+m[2]+ +m[4])/2}`);return !!m;};
-const hint=()=>{if(ui().includes('Android System WebView')){say('hint about the old web view: closed '+tap('بعدين'));}};
+const hint=()=>{if(ui().includes('Android System WebView')){say('hint about the old web view: closed '+tap('لاحقًا'));}};
 try{
   say('Android '+sh('getprop ro.build.version.release').trim()+' WebView '+(sh('dumpsys webviewupdate').match(/Current WebView package.*/)||[''])[0]);
   if(process.env.LOOK){adb('install','-r',DBG);net(true);await start();await js('__t.enter("u1l2")');await until('document.getElementById("app").dataset.v==="home"',30);await zz(9000);
@@ -51,14 +51,14 @@ try{
   // the sign-in screen (no Google account on an emulator, so only the screen and its way out are checked)
   net(true);adb('install','-r',DBG);sh(`am start -W -n ${PKG}/.MainActivity --es url ${URL0} --es gate 1`);await zz(6000);hint();await zz(1500);shot('a-sign-in');
   
-  ok(tap('المتابعة بحساب Google'),'sign-in screen shows');await zz(9000);say('on top: '+(sh('dumpsys activity activities').match(/ResumedActivity.*/)||[''])[0]);say(adb('logcat','-b','crash','-d').slice(0,3000));say(adb('logcat','-d','-v','brief').split('\n').filter(l=>/Killing|has died|am_kill|am_crash|Force stopping|Force finishing/.test(l)).slice(-15).join('\n'));shot('b-sign-in-no-account');for(let i=0;i<4&&!/ResumedActivity.*com\.englishiraq/.test(sh('dumpsys activity activities'));i++){sh('input keyevent 4');await zz(2500);}ok(tap('كمّل بدون حساب'),'way out offered when no account can be used');await zz(2500);shot('c-after');net(false);adb('uninstall',PKG);
+  ok(tap('المتابعة بحساب Google'),'sign-in screen shows');await zz(9000);say('on top: '+(sh('dumpsys activity activities').match(/ResumedActivity.*/)||[''])[0]);say(adb('logcat','-b','crash','-d').slice(0,3000));say(adb('logcat','-d','-v','brief').split('\n').filter(l=>/Killing|has died|am_kill|am_crash|Force stopping|Force finishing/.test(l)).slice(-15).join('\n'));shot('b-sign-in-no-account');for(let i=0;i<4&&!/ResumedActivity.*com\.englishiraq/.test(sh('dumpsys activity activities'));i++){sh('input keyevent 4');await zz(2500);}ok(tap('المتابعة بدون حساب'),'way out offered when no account can be used');await zz(2500);shot('c-after');net(false);adb('uninstall',PKG);
   if(!process.env.ONLY_GATE){
   // the release build with the real public address
   adb('install','-r',REL);sh(`am start -W -n ${PKG}/.MainActivity`);await zz(6000);hint();await zz(1500);shot('7a-release-sign-in');ok(tap('المتابعة بحساب Google'),'release: sign-in screen comes first');await zz(10000);say('on top: '+(sh('dumpsys activity activities').match(/ResumedActivity.*/)||[''])[0]);
   say('sign-in answer: '+adb('logcat','-d','-v','brief').split('\n').filter(l=>/English3SignIn/.test(l)).join(' | '));shot('7b-release-after-tap');for(let i=0;i<4&&!/ResumedActivity.*com\.englishiraq/.test(sh('dumpsys activity activities'));i++){sh('input keyevent 4');await zz(2500);}await zz(2000);
-  ok(tap('كمّل بدون حساب'),'release: way out when no account can be used');await zz(1500);shot('7-release-no-internet');
-  ok(ui().includes('جرب مرة ثانية'),'first opening without internet: clear message');
-  net(true);await zz(45000);shot('8-release-live');ok(!ui().includes('جرب مرة ثانية'),'internet back: the live book opens by itself');
+  ok(tap('المتابعة بدون حساب'),'release: way out when no account can be used');await zz(1500);shot('7-release-no-internet');
+  ok(ui().includes('حاول مرة أخرى'),'first opening without internet: clear message');
+  net(true);await zz(45000);shot('8-release-live');ok(!ui().includes('حاول مرة أخرى'),'internet back: the live book opens by itself');
   sh('settings put system accelerometer_rotation 0');sh('settings put system user_rotation 1');await zz(4000);shot('9-release-landscape');sh('settings put system user_rotation 0');}
 }catch(e){say('ERROR '+e.stack);fails++;}
 fs.writeFileSync(OUT+'/logcat.txt',adb('logcat','-d','-v','brief').split('\n').filter(l=>/chromium|AndroidRuntime|englishiraq/i.test(l)).slice(-200).join('\n'));
