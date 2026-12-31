@@ -1,0 +1,71 @@
+Android 14 WebView Current WebView package (name, version): (com.google.android.webview, 113.0.5672.136)
+UA Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36 English3App/5
+PASS the book sees an installed app
+PASS no "install" or "open in Chrome" row
+storage {"quota":3736869273,"usage":19417906,"usageDetails":{"caches":19416576,"serviceWorkerRegistrations":1330}}
+PASS Unit 1 downloads by itself
+PASS the page is kept for offline
+storage {"quota":3736869273,"usage":43442482,"usageDetails":{"caches":43441152,"serviceWorkerRegistrations":1330}}
+persisted false
+PASS no internet, app reopened: the unit is still here
+PASS offline: a lesson opens
+PASS offline: the film plays without a tap
+PASS offline: the word is spoken
+PASS Back: from the step to the lesson
+PASS Back: from the lesson to the list
+PASS Back on the list leaves the app
+PASS an open lesson is not interrupted
+PASS back on the list: the published change arrives
+PASS changed lesson file arrives
+lesson files fetched: ["/app/lessons/u1l2/img/icecream.webp"]
+PASS only the changed file was downloaded again
+PASS no internet after the update: the new version opens
+PASS sign-in screen shows
+on top: ResumedActivity=ActivityRecord{2273a10 u0 com.google.android.gms/.auth.uiflows.minutemaid.MinuteMaidActivity t11}
+--------- beginning of crash
+12-31 08:12:11.295  1756  2185 F libc    : Fatal signal 4 (SIGILL), code 2 (ILL_ILLOPN), fault addr 0x7d3677766573 in tid 2185 (BG Thread #0), pid 1756 (earchbox:search)
+12-31 08:12:13.939  2758  2758 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-31 08:12:13.939  2758  2758 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+12-31 08:12:13.939  2758  2758 F DEBUG   : Revision: '0'
+12-31 08:12:13.939  2758  2758 F DEBUG   : ABI: 'x86_64'
+12-31 08:12:13.939  2758  2758 F DEBUG   : Timestamp: 2026-12-31 08:12:11.572559407+0000
+12-31 08:12:13.939  2758  2758 F DEBUG   : Process uptime: 7s
+12-31 08:12:13.939  2758  2758 F DEBUG   : Cmdline: com.google.android.googlequicksearchbox:search
+12-31 08:12:13.939  2758  2758 F DEBUG   : pid: 1756, tid: 2185, name: BG Thread #0  >>> com.google.android.googlequicksearchbox:search <<<
+12-31 08:12:13.939  2758  2758 F DEBUG   : uid: 10132
+12-31 08:12:13.939  2758  2758 F DEBUG   : signal 4 (SIGILL), code 2 (ILL_ILLOPN), fault addr 0x00007d3677766573
+12-31 08:12:13.939  2758  2758 F DEBUG   :     rax 0000000000000000  rbx 0000000000000003  rcx 0cdf4462811f50fd  rdx 0000000000000000
+12-31 08:12:13.939  2758  2758 F DEBUG   :     r8  ffffffffffffffff  r9  00007ffe4f1f50a0  r10 00000000000044e4  r11 0000000000000217
+12-31 08:12:13.939  2758  2758 F DEBUG   :     r12 00007d36657424aa  r13 00007d366baca344  r14 00007d3725814d10  r15 0000000000000000
+12-31 08:12:13.939  2758  2758 F DEBUG   :     rdi 00007d367c1f7f20  rsi 0000000000000000
+12-31 08:12:13.939  2758  2758 F DEBUG   :     rbp 00007d366baca230  rsp 00007d366baca080  rip 00007d3677766573
+12-31 08:12:13.939  2758  2758 F DEBUG   : 34 total frames
+12-31 08:12:13.939  2758  2758 F DEBUG   : backtrace:
+12-31 08:12:13.939  2758  2758 F DEBUG   :       #00 pc 00000000028a2573  /data/app/~~e9rNa06EiwC-T9vQJJbFKQ==/com.google.android.trichromelibrary_567263637-vUiQzTTldReuUUYM-yKYgw==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+12-31 08:12:13.939  2758  2758 F DEBUG   :       #01 pc 00000000028a0377  /data/app/~~e9rNa06EiwC-T9vQJJbFKQ==/com.google.android.trichromelibrary_567263637-vUiQzTTldReuUUYM-yKYgw==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (Java_J_N_M81WqFvs+87) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+12-31 08:12:13.939  2758  2758 F DEBUG   :       #02 pc 0000000000391a4b  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+12-31 08:12:13.939  2758  2758 F DEBUG   :       #03 pc 000000000036ec95  /apex/com.android.art/lib64/libart.so (nterp_helper+165) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+12-31 08:12:13.939  2758  2758 F DEBUG   :       #04 pc 00000000001824aa  /data/app/~~Z2HNgaNP_L3J0R35fLQihw==/com.google.android.webview-NQFsjSi1B8A6I2kg6-mmuA==/WebViewGoogle.apk 
+I/ActivityManager(  524): Killing 3542:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+I/ActivityManager(  524): Force stopping com.englishiraq.third appid=10192 user=0: pkg removed
+I/ActivityManager(  524): Force stopping com.englishiraq.third appid=10192 user=0: from pid 4842
+I/ActivityManager(  524): Killing 4361:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+I/ActivityManager(  524): Process com.google.android.gms.persistent (pid 1409) has died: fg  BFGS
+I/ActivityManager(  524): Process com.google.android.gms (pid 1473) has died: fg  SVC 
+I/ActivityManager(  524): Process com.google.android.gms.ui (pid 4612) has died: fg  SVC 
+I/ActivityManager(  524): Force stopping com.englishiraq.third appid=10192 user=0: from pid 6165
+I/ActivityManager(  524): Killing 4901:com.englishiraq.third/u0a192 (adj 0): stop com.englishiraq.third due to from pid 6165
+I/ActivityManager(  524): Killing 4938:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i1 (adj 0): isolated not needed
+I/ActivityManager(  524): Force stopping com.englishiraq.third appid=10192 user=-1: deletePackageX
+I/ActivityManager(  524): Killing 6207:com.englishiraq.third/u0a192 (adj 0): stop com.englishiraq.third due to deletePackageX
+I/ActivityManager(  524): Killing 6235:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i2 (adj 0): isolated not needed
+I/ActivityManager(  524): Force stopping com.englishiraq.third appid=10192 user=0: pkg removed
+I/ActivityManager(  524): Process com.android.externalstorage (pid 2514) has died: cch+85 CEM 
+PASS way out offered when no account can be used
+PASS release: sign-in screen comes first
+on top: ResumedActivity=ActivityRecord{40765fe u0 com.google.android.gms/.auth.uiflows.addaccount.ErrorActivity t12}
+sign-in answer: W/English3SignIn( 6407): android.credentials.GetCredentialException.TYPE_NO_CREDENTIAL No credentials available | W/English3SignIn( 6407): older: com.google.android.gms.common.api.ApiException: 12501:  | W/English3SignIn( 7278): android.credentials.GetCredentialException.TYPE_NO_CREDENTIAL No credentials available
+PASS release: way out when no account can be used
+PASS first opening without internet: clear message
+PASS internet back: the live book opens by itself
+ALL PASSED
